@@ -200,8 +200,9 @@
       from { width: 0%; }
       to { width: 100%; }
     }
-    .pattern-progress-bar {
-      animation: progressFill 5s linear forwards;
+    .pattern-progress-bar,
+    .reliability-progress-bar {
+      animation: progressFill 3s linear forwards;
     }
     .pattern-progress-paused {
       animation-play-state: paused !important;
@@ -745,9 +746,20 @@
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal max-w-3xl mx-auto text-center space-y-4 mb-16">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/30">
-            Reliability
-          </span>
+          <div class="flex items-center justify-center gap-3 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/30">
+              Reliability
+            </span>
+            <button
+              id="reliabilityAutoToggle"
+              type="button"
+              aria-label="Toggle auto-cycling reliability stages"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-200 border border-white/15 hover:border-rose-400/60 transition cursor-pointer"
+            >
+              <svg id="reliabilityAutoIcon" class="w-3.5 h-3.5 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg>
+              <span id="reliabilityAutoLabel">Auto</span>
+            </button>
+          </div>
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white">
             How Failures Are Handled
           </h2>
@@ -756,180 +768,82 @@
           </p>
         </div>
 
-        <div class="reveal grid grid-cols-1 lg:grid-cols-7 gap-4 lg:gap-2 items-stretch">
-          <button type="button" data-step="0" class="reliability-step text-left rounded-3xl p-6 bg-gradient-to-br from-rose-500/20 to-red-600/10 border-2 border-rose-400/80 ring-2 ring-rose-400/30 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">1</span>
-              <svg class="w-5 h-5 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white mb-2">Failure detected</h3>
-            <p class="text-sm text-rose-100/80 leading-relaxed">
-              Timeouts, validation errors, auth failures or downstream outages are detected immediately.
-            </p>
-          </button>
+        <div id="reliabilityInteractiveZone">
+          <div class="reveal grid grid-cols-1 lg:grid-cols-7 gap-4 lg:gap-2 items-stretch">
+            <button type="button" data-step="0" class="reliability-step relative overflow-hidden text-left rounded-3xl p-6 bg-gradient-to-br from-rose-500/20 to-red-600/10 border-2 border-rose-400/80 ring-2 ring-rose-400/30 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">1</span>
+                <svg class="w-5 h-5 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Failure detected</h3>
+              <p class="text-sm text-rose-100/80 leading-relaxed">
+                Timeouts, validation errors, auth failures or downstream outages are detected immediately.
+              </p>
+            </button>
 
-          <div class="flex items-center justify-center py-1 lg:py-0">
-            <span class="lg:hidden text-amber-400 font-bold text-2xl animate-flow-pulse">↓</span>
-            <span class="hidden lg:inline-flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-rose-400 animate-flow-pulse"></span>
-              <span class="w-4 h-0.5 bg-gradient-to-r from-rose-400 to-amber-400"></span>
-              <span class="text-amber-400 font-bold text-lg">›</span>
-            </span>
-          </div>
-
-          <button type="button" data-step="1" class="reliability-step text-left rounded-3xl p-6 bg-gradient-to-br from-amber-500/20 to-orange-600/10 border border-amber-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center shadow-lg">2</span>
-              <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white mb-2">Retry policy</h3>
-            <p class="text-sm text-amber-100/80 leading-relaxed">
-              Configurable retries with backoff ensure transient issues recover automatically.
-            </p>
-          </button>
-
-          <div class="flex items-center justify-center py-1 lg:py-0">
-            <span class="lg:hidden text-violet-400 font-bold text-2xl animate-flow-pulse">↓</span>
-            <span class="hidden lg:inline-flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-amber-400 animate-flow-pulse"></span>
-              <span class="w-4 h-0.5 bg-gradient-to-r from-amber-400 to-violet-400"></span>
-              <span class="text-violet-400 font-bold text-lg">›</span>
-            </span>
-          </div>
-
-          <button type="button" data-step="2" class="reliability-step text-left rounded-3xl p-6 bg-gradient-to-br from-violet-500/20 to-purple-600/10 border border-violet-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">3</span>
-              <svg class="w-5 h-5 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white mb-2">Dead letter queue</h3>
-            <p class="text-sm text-violet-100/80 leading-relaxed">
-              Unrecoverable messages are isolated safely for analysis and controlled reprocessing.
-            </p>
-          </button>
-
-          <div class="flex items-center justify-center py-1 lg:py-0">
-            <span class="lg:hidden text-emerald-400 font-bold text-2xl animate-flow-pulse">↓</span>
-            <span class="hidden lg:inline-flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-violet-400 animate-flow-pulse"></span>
-              <span class="w-4 h-0.5 bg-gradient-to-r from-violet-400 to-emerald-400"></span>
-              <span class="text-emerald-400 font-bold text-lg">›</span>
-            </span>
-          </div>
-
-          <button type="button" data-step="3" class="reliability-step text-left rounded-3xl p-6 bg-gradient-to-br from-emerald-500/20 to-teal-600/10 border border-emerald-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center shadow-lg">4</span>
-              <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white mb-2">Alert &amp; recovery</h3>
-            <p class="text-sm text-emerald-100/80 leading-relaxed">
-              Alerts trigger investigation, fixes are applied, and impacted data is replayed.
-            </p>
-          </button>
-        </div>
-
-        <div id="reliabilityDetailWrapper" class="reveal mt-8 rounded-3xl p-[2px] bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 shadow-2xl">
-          <div id="reliabilityDetailContent" class="rounded-[22px] bg-slate-900/95 backdrop-blur-xl p-6 sm:p-8 animate-fade-in"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CASE STUDIES / PROJECT HIGHLIGHTS ==================== -->
-    <section id="case-studies" class="py-20 lg:py-28 bg-gradient-to-b from-white via-rose-50/30 to-indigo-50/30 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal max-w-3xl mx-auto text-center space-y-4 mb-14">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pink-100 dark:bg-pink-500/20 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-400/30">
-            Case Studies
-          </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
-            Project Highlights
-          </h2>
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Anonymized real-world architecture engagements showing how practical integration design solves operational bottlenecks.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
-          <div class="reveal group relative rounded-3xl p-7 bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-500/30 shadow-lg hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-violet-500 to-sky-500"></div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200">
-                CPQ → ERP
+            <div class="flex items-center justify-center py-1 lg:py-0">
+              <span class="lg:hidden text-amber-400 font-bold text-2xl animate-flow-pulse">↓</span>
+              <span class="hidden lg:inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-rose-400 animate-flow-pulse"></span>
+                <span class="w-4 h-0.5 bg-gradient-to-r from-rose-400 to-amber-400"></span>
+                <span class="text-amber-400 font-bold text-lg">›</span>
               </span>
-              <svg class="w-5 h-5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
             </div>
-            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-4">
-              CPQ-to-ERP Order Sync
-            </h3>
-            <div class="space-y-3 text-sm flex-1">
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Challenge</div>
-                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Manual re-entry of approved quotes into ERP caused billing delays and pricing mismatches.</p>
+
+            <button type="button" data-step="1" class="reliability-step relative overflow-hidden text-left rounded-3xl p-6 bg-gradient-to-br from-amber-500/20 to-orange-600/10 border border-amber-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center shadow-lg">2</span>
+                <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
               </div>
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Pattern Used</div>
-                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Real-time REST API + Boomi orchestration with schema validation and idempotent retries.</p>
-              </div>
-              <div class="rounded-2xl bg-indigo-50/80 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-400/20 p-3.5">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Outcome</div>
-                <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5">Near-instant order creation with zero duplicate postings and full audit traceability.</p>
-              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Retry policy</h3>
+              <p class="text-sm text-amber-100/80 leading-relaxed">
+                Configurable retries with backoff ensure transient issues recover automatically.
+              </p>
+            </button>
+
+            <div class="flex items-center justify-center py-1 lg:py-0">
+              <span class="lg:hidden text-violet-400 font-bold text-2xl animate-flow-pulse">↓</span>
+              <span class="hidden lg:inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-flow-pulse"></span>
+                <span class="w-4 h-0.5 bg-gradient-to-r from-amber-400 to-violet-400"></span>
+                <span class="text-violet-400 font-bold text-lg">›</span>
+              </span>
             </div>
+
+            <button type="button" data-step="2" class="reliability-step relative overflow-hidden text-left rounded-3xl p-6 bg-gradient-to-br from-violet-500/20 to-purple-600/10 border border-violet-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">3</span>
+                <svg class="w-5 h-5 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Dead letter queue</h3>
+              <p class="text-sm text-violet-100/80 leading-relaxed">
+                Unrecoverable messages are isolated safely for analysis and controlled reprocessing.
+              </p>
+            </button>
+
+            <div class="flex items-center justify-center py-1 lg:py-0">
+              <span class="lg:hidden text-emerald-400 font-bold text-2xl animate-flow-pulse">↓</span>
+              <span class="hidden lg:inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-violet-400 animate-flow-pulse"></span>
+                <span class="w-4 h-0.5 bg-gradient-to-r from-violet-400 to-emerald-400"></span>
+                <span class="text-emerald-400 font-bold text-lg">›</span>
+              </span>
+            </div>
+
+            <button type="button" data-step="3" class="reliability-step relative overflow-hidden text-left rounded-3xl p-6 bg-gradient-to-br from-emerald-500/20 to-teal-600/10 border border-emerald-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center shadow-lg">4</span>
+                <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Alert &amp; recovery</h3>
+              <p class="text-sm text-emerald-100/80 leading-relaxed">
+                Alerts trigger investigation, fixes are applied, and impacted data is replayed.
+              </p>
+            </button>
           </div>
 
-          <div class="reveal group relative rounded-3xl p-7 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-500/30 shadow-lg hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-200">
-                HR → PAYROLL
-              </span>
-              <svg class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-4">
-              HR-to-Payroll Automation
-            </h3>
-            <div class="space-y-3 text-sm flex-1">
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Challenge</div>
-                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Regional employee changes from SuccessFactors required fragile spreadsheet exports every cycle.</p>
-              </div>
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Pattern Used</div>
-                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Scheduled Batch delta sync via SAP CPI with Groovy mapping and record-level DLQ isolation.</p>
-              </div>
-              <div class="rounded-2xl bg-emerald-50/80 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-400/20 p-3.5">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Outcome</div>
-                <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5">Eliminated manual payroll prep and flagged bad employee records before pay-run cutoffs.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="reveal group relative rounded-3xl p-7 bg-white dark:bg-slate-900 border border-orange-200/80 dark:border-orange-500/30 shadow-lg hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 via-pink-500 to-rose-500"></div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-200">
-                EVENTS
-              </span>
-              <svg class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-4">
-              Event-Driven Order Notifications
-            </h3>
-            <div class="space-y-3 text-sm flex-1">
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Challenge</div>
-                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Polling ERP every few minutes overloaded APIs while customers still saw stale shipment status.</p>
-              </div>
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">Pattern Used</div>
-                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Event-driven webhooks &amp; durable message queues fanning out updates to Salesforce and support portals.</p>
-              </div>
-              <div class="rounded-2xl bg-orange-50/80 dark:bg-orange-500/10 border border-orange-100 dark:border-orange-400/20 p-3.5">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Outcome</div>
-                <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5">Cut unnecessary API calls dramatically and delivered real-time status visibility to customers.</p>
-              </div>
-            </div>
+          <div id="reliabilityDetailWrapper" class="reveal mt-8 rounded-3xl p-[2px] bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 shadow-2xl">
+            <div id="reliabilityDetailContent" class="rounded-[22px] bg-slate-900/95 backdrop-blur-xl p-6 sm:p-8 animate-fade-in"></div>
           </div>
         </div>
       </div>
@@ -1867,7 +1781,7 @@
         patternTimer = setInterval(() => {
           currentPatternIdx = (currentPatternIdx + 1) % patternOrder.length;
           renderPattern(patternOrder[currentPatternIdx]);
-        }, 5000);
+        }, 3000);
       }
 
       function renderPattern(key) {
@@ -1993,6 +1907,37 @@
       const reliabilitySteps = document.querySelectorAll('.reliability-step');
       const reliabilityWrapper = document.getElementById('reliabilityDetailWrapper');
       const reliabilityContent = document.getElementById('reliabilityDetailContent');
+      const reliabilityAutoToggle = document.getElementById('reliabilityAutoToggle');
+      const reliabilityAutoLabel = document.getElementById('reliabilityAutoLabel');
+      const reliabilityAutoIcon = document.getElementById('reliabilityAutoIcon');
+      const reliabilityZone = document.getElementById('reliabilityInteractiveZone');
+
+      let currentReliabilityIdx = 0;
+      let reliabilityAutoEnabled = true;
+      let reliabilityHoverPaused = false;
+      let reliabilityTimer = null;
+
+      function updateReliabilityAutoToggleUI() {
+        if (reliabilityAutoLabel) reliabilityAutoLabel.textContent = reliabilityAutoEnabled ? 'Auto' : 'Paused';
+        if (reliabilityAutoIcon) {
+          reliabilityAutoIcon.innerHTML = reliabilityAutoEnabled
+            ? '<rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/>'
+            : '<polygon points="6 3 20 12 6 21 6 3"/>';
+        }
+        const activeBar = document.querySelector('.reliability-progress-bar');
+        if (activeBar) {
+          activeBar.classList.toggle('pattern-progress-paused', !reliabilityAutoEnabled || reliabilityHoverPaused);
+        }
+      }
+
+      function scheduleNextReliability() {
+        clearInterval(reliabilityTimer);
+        if (!reliabilityAutoEnabled || reliabilityHoverPaused) return;
+        reliabilityTimer = setInterval(() => {
+          currentReliabilityIdx = (currentReliabilityIdx + 1) % reliabilityDetails.length;
+          renderReliabilityStep(currentReliabilityIdx);
+        }, 3000);
+      }
 
       const stepActiveClasses = [
         'border-2 border-rose-400 ring-2 ring-rose-400/30',
@@ -2004,12 +1949,25 @@
       function renderReliabilityStep(idx) {
         const d = reliabilityDetails[idx];
         if (!d || !reliabilityContent) return;
+        currentReliabilityIdx = idx;
+
         reliabilitySteps.forEach((btn, i) => {
           btn.classList.remove(
             'border-2', 'border-rose-400', 'border-amber-400', 'border-violet-400', 'border-emerald-400',
             'ring-2', 'ring-rose-400/30', 'ring-amber-400/30', 'ring-violet-400/30', 'ring-emerald-400/30'
           );
-          if (i === idx) btn.classList.add(...stepActiveClasses[i].split(' '));
+          const oldBar = btn.querySelector('.reliability-progress-bar');
+          if (oldBar) oldBar.remove();
+
+          if (i === idx) {
+            btn.classList.add(...stepActiveClasses[i].split(' '));
+            if (reliabilityAutoEnabled) {
+              const bar = document.createElement('span');
+              bar.className = 'reliability-progress-bar absolute bottom-0 left-0 h-1 bg-white/75 rounded-full';
+              if (reliabilityHoverPaused) bar.classList.add('pattern-progress-paused');
+              btn.appendChild(bar);
+            }
+          }
         });
 
         if (reliabilityWrapper) {
@@ -2032,108 +1990,34 @@
       }
 
       reliabilitySteps.forEach((btn) => {
-        btn.addEventListener('click', () => renderReliabilityStep(Number(btn.dataset.step)));
-      });
-
-      // ==================== 7. FAQ ACCORDION ====================
-      const faqItems = document.querySelectorAll('.faq-item');
-      faqItems.forEach((item) => {
-        const trigger = item.querySelector('.faq-trigger');
-        if (!trigger) return;
-        trigger.addEventListener('click', () => {
-          const isOpen = item.getAttribute('data-open') === 'true';
-          faqItems.forEach((other) => other.setAttribute('data-open', 'false'));
-          item.setAttribute('data-open', String(!isOpen));
-        });
-      });
-
-      // ==================== 8. COPY TO CLIPBOARD ====================
-      document.querySelectorAll('.copy-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const text = btn.dataset.copy || '';
-          const temp = document.createElement('textarea');
-          temp.value = text;
-          temp.setAttribute('readonly', '');
-          temp.style.position = 'absolute';
-          temp.style.left = '-9999px';
-          document.body.appendChild(temp);
-          temp.select();
-          try {
-            document.execCommand('copy');
-            showToast(`Copied: ${text}`);
-          } catch (e) {
-            showToast('Copy failed — please copy manually');
-          }
-          document.body.removeChild(temp);
+          renderReliabilityStep(Number(btn.dataset.step));
+          scheduleNextReliability();
         });
       });
 
-      // ==================== 9. CONTACT INQUIRY FORM (WEB3FORMS + MAILTO FALLBACK) ====================
-      const inquiryForm = document.getElementById('inquiryForm');
-      const inquiryFormContainer = document.getElementById('inquiryFormContainer');
-      const inquirySuccess = document.getElementById('inquirySuccess');
-      const inquiryError = document.getElementById('inquiryError');
-      const inquiryResetBtn = document.getElementById('inquiryResetBtn');
-      const inquirySubmitBtn = document.getElementById('inquirySubmitBtn');
-      const inquirySubmitLabel = document.getElementById('inquirySubmitLabel');
-      const successSenderName = document.getElementById('successSenderName');
-      const successStack = document.getElementById('successStack');
+      if (reliabilityAutoToggle) {
+        reliabilityAutoToggle.addEventListener('click', () => {
+          reliabilityAutoEnabled = !reliabilityAutoEnabled;
+          updateReliabilityAutoToggleUI();
+          renderReliabilityStep(currentReliabilityIdx);
+          scheduleNextReliability();
+        });
+      }
 
-      if (inquiryForm) {
-        inquiryForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const name = (document.getElementById('inqName')?.value || '').trim();
-          const email = (document.getElementById('inqEmail')?.value || '').trim();
-          const stack = document.getElementById('inqStack')?.value || 'Boomi';
-          const message = (document.getElementById('inqMessage')?.value || '').trim();
-          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (reliabilityZone) {
+        reliabilityZone.addEventListener('mouseenter', () => {
+          reliabilityHoverPaused = true;
+          clearInterval(reliabilityTimer);
+          const activeBar = document.querySelector('.reliability-progress-bar');
+          if (activeBar) activeBar.classList.add('pattern-progress-paused');
+        });
 
-          if (!name || !email || !message) {
-            inquiryError.textContent = 'Please fill in your name, work email, and message.';
-            inquiryError.classList.remove('hidden');
-            return;
-          }
-          if (!emailValid) {
-            inquiryError.textContent = 'Please enter a valid work email address.';
-            inquiryError.classList.remove('hidden');
-            return;
-          }
-
-          inquiryError.classList.add('hidden');
-          if (inquirySubmitBtn) inquirySubmitBtn.disabled = true;
-          if (inquirySubmitLabel) inquirySubmitLabel.textContent = 'Sending...';
-
-          const mailtoSubject = encodeURIComponent(`New AuroreSoft Enquiry — ${stack}`);
-          const mailtoBody = encodeURIComponent(
-            `Name: ${name}\nWork Email: ${email}\nIntegration Stack: ${stack}\n\n${message}`
-          );
-          const mailtoHref = `mailto:support@auroresoft.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-
-          try {
-            const response = await fetch(inquiryForm.action || 'https://api.web3forms.com/submit', {
-              method: 'POST',
-              headers: { Accept: 'application/json' },
-              body: new FormData(inquiryForm),
-            });
-            const result = await response.json().catch(() => ({}));
-
-            if (response.ok && result.success) {
-              if (successSenderName) successSenderName.textContent = name;
-              if (successStack) successStack.textContent = stack;
-              if (inquiryFormContainer) inquiryFormContainer.classList.add('hidden');
-              if (inquirySuccess) inquirySuccess.classList.remove('hidden');
-              showToast('Enquiry sent to support@auroresoft.com');
-            } else {
-              throw new Error(result.message || 'Submission failed');
-            }
-          } catch (err) {
-            inquiryError.innerHTML = `Could not submit via Web3Forms right now. <a href="${mailtoHref}" class="underline font-bold text-white hover:text-amber-200">Send via mailto:support@auroresoft.com</a> instead.`;
-            inquiryError.classList.remove('hidden');
-            showToast('Using mailto fallback option');
-          } finally {
-            if (inquirySubmitBtn) inquirySubmitBtn.disabled = false;
-            if (inquirySubmitLabel) inquirySubmitLabel.textContent = 'Send message';
-          }
+        reliabilityZone.addEventListener('mouseleave', () => {
+          reliabilityHoverPaused = false;
+          const activeBar = document.querySelector('.reliability-progress-bar');
+          if (activeBar && reliabilityAutoEnabled) activeBar.classList.remove('pattern-progress-paused');
+          scheduleNextReliability();
         });
       }
 
@@ -2222,6 +2106,7 @@
       renderPattern('realtime');
       scheduleNextPattern();
       renderReliabilityStep(0);
+      scheduleNextReliability();
       updateHeroIstClock();
       updateWorldClock();
 
