@@ -311,7 +311,7 @@
             class="hidden sm:inline-flex items-center gap-1.5 w-auto min-w-0 shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer"
           >
             <svg class="w-3.5 h-3.5 text-indigo-500 dark:text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span id="themeSourceLabel" class="whitespace-nowrap">Local</span>
+            <span id="themeSourceLabel" class="whitespace-nowrap">Auto</span>
           </button>
 
           <!-- Dark / Light Mode Toggle -->
@@ -1369,7 +1369,7 @@
       const TIMEZONE_CODE_MAP = {
         'Asia/Kolkata': 'India',
         'Asia/Calcutta': 'India',
-        'America/New_York': 'NewYor',
+        'America/New_York': 'NYC',
         'America/Chicago': 'Chicag',
         'America/Denver': 'Denver',
         'America/Los_Angeles': 'LosAng',
@@ -1384,39 +1384,15 @@
         'Australia/Melbourne': 'Melbou',
       };
 
-      const COUNTRY_CODE_MAP = {
-        IN: 'IND',
-        IND: 'IND',
-        US: 'US',
-        USA: 'US',
-        GB: 'UK',
-        UK: 'UK',
-        DE: 'DE',
-        FR: 'FR',
-        SG: 'SG',
-        AE: 'AE',
-        AU: 'AU',
-        CA: 'CA',
-        JP: 'JP',
-      };
-
-      const TIMEZONE_CODE_MAP = {
-        'Asia/Kolkata': 'IND',
-        'Asia/Calcutta': 'IND',
-        'America/New_York': 'US',
-        'America/Chicago': 'US',
-        'America/Denver': 'US',
-        'America/Los_Angeles': 'US',
-        'America/Toronto': 'CA',
-        'Europe/London': 'UK',
-        'Europe/Berlin': 'DE',
-        'Europe/Paris': 'FR',
-        'Asia/Singapore': 'SG',
-        'Asia/Dubai': 'AE',
-        'Asia/Tokyo': 'JP',
-        'Australia/Sydney': 'AU',
-        'Australia/Melbourne': 'AU',
-      };
+      const GENERIC_LOCATION_WORDS = new Set([
+        'location',
+        'auto',
+        'manual',
+        'unknown',
+        'city',
+        'region',
+        'local',
+      ]);
 
       function safeStorageGet(key) {
         try {
@@ -1438,62 +1414,60 @@
         } catch (e) {}
       }
 
-      function toCompactLocationCode(rawCity, rawCountryCode, timezone) {
-        const formatSix = (val) => {
-          const cleaned = (val || '').replace(/[^a-zA-Z]/g, '');
-          if (!cleaned) return '';
-          return cleaned.slice(0, 6);
-        };
+      function normalizeLocationName(raw) {
+        if (typeof raw !== 'string') return '';
+        const cleaned = raw.replace(/[^a-zA-Z\s]/g, ' ').trim();
+        if (!cleaned) return '';
+        const lower = cleaned.toLowerCase();
+        if (GENERIC_LOCATION_WORDS.has(lower)) return '';
 
-        const cityNorm = (rawCity || '').trim().toLowerCase();
-        if (cityNorm && CITY_CODE_MAP[cityNorm]) return formatSix(CITY_CODE_MAP[cityNorm]);
+        const tokens = lower.split(/\s+/).filter(Boolean);
+        if (tokens.some((t) => GENERIC_LOCATION_WORDS.has(t))) return '';
+
         for (const [key, code] of Object.entries(CITY_CODE_MAP)) {
-          if (cityNorm.includes(key)) return formatSix(code);
-        }
-        if (cityNorm) {
-          const cityTrimmed = formatSix(rawCity);
-          if (cityTrimmed) return cityTrimmed;
-        }
-
-        const countryUpper = (rawCountryCode || '').trim().toUpperCase();
-        if (countryUpper && COUNTRY_CODE_MAP[countryUpper]) return formatSix(COUNTRY_CODE_MAP[countryUpper]);
-        if (rawCountryCode) {
-          const countryTrimmed = formatSix(rawCountryCode);
-          if (countryTrimmed) return countryTrimmed;
-        }
-
-        const tz = timezone || (() => {
-          try {
-            return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-          } catch (e) {
-            return '';
+          if (lower === key || lower.includes(key)) {
+            return code.slice(0, 6);
           }
-        })();
-        if (tz && TIMEZONE_CODE_MAP[tz]) return formatSix(TIMEZONE_CODE_MAP[tz]);
+        }
 
-        const tzTail = (tz.split('/').pop() || '').replace(/[^a-zA-Z]/g, '');
-        return formatSix(tzTail) || 'Local';
+        const compact = cleaned.replace(/\s+/g, '');
+        if (!compact || GENERIC_LOCATION_WORDS.has(compact.toLowerCase())) return '';
+        return compact.slice(0, 6);
       }
 
-        const countryUpper = (rawCountryCode || '').trim().toUpperCase();
-        if (countryUpper && COUNTRY_CODE_MAP[countryUpper]) return COUNTRY_CODE_MAP[countryUpper];
-        if (/^[A-Z]{2,3}$/.test(countryUpper)) return countryUpper;
-
-        const tz = timezone || (() => {
+      function getTimezoneLocationName(timezone) {
+        let tz = timezone || '';
+        if (!tz) {
           try {
-            return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
           } catch (e) {
-            return '';
+            tz = '';
           }
-        })();
-        if (tz && TIMEZONE_CODE_MAP[tz]) return TIMEZONE_CODE_MAP[tz];
+        }
+        if (tz && TIMEZONE_CODE_MAP[tz]) {
+          return normalizeLocationName(TIMEZONE_CODE_MAP[tz]) || 'India';
+        }
+        const tail = (tz.split('/').pop() || '').replace(/_/g, ' ');
+        return normalizeLocationName(tail) || 'India';
+      }
 
-        const tzTail = (tz.split('/').pop() || '').replace(/[^a-zA-Z]/g, '').toUpperCase();
-        return tzTail.slice(0, 3) || 'LOC';
+      function toCompactLocationCode(rawCity, rawCountryCode, timezone) {
+        const cityNorm = normalizeLocationName(rawCity || '');
+        if (cityNorm) return cityNorm;
+
+        const countryUpper = (rawCountryCode || '').trim().toUpperCase();
+        if (countryUpper && COUNTRY_CODE_MAP[countryUpper]) {
+          const mapped = normalizeLocationName(COUNTRY_CODE_MAP[countryUpper]);
+          if (mapped) return mapped;
+        }
+        const countryNorm = normalizeLocationName(rawCountryCode || '');
+        if (countryNorm) return countryNorm;
+
+        return getTimezoneLocationName(timezone);
       }
 
       function getSyncFallbackCode() {
-        return toCompactLocationCode('', '', '');
+        return getTimezoneLocationName('');
       }
 
       function getSyncFallbackDark() {
@@ -1502,29 +1476,38 @@
         return prefersDark || hour >= 18 || hour < 6;
       }
 
-      let currentLocationCode = safeStorageGet(LOC_KEY) || window.__auroreInitLoc || getSyncFallbackCode();
+      let currentLocationCode =
+        normalizeLocationName(safeStorageGet(LOC_KEY) || '') ||
+        normalizeLocationName(window.__auroreInitLoc || '') ||
+        getSyncFallbackCode();
       let currentThemeMode = safeStorageGet(MODE_KEY) === 'manual' ? 'Manual' : 'Auto';
 
-      function updateLocationUI(code, mode) {
-        const cleanCode = (code || getSyncFallbackCode()).slice(0, 6);
-        window.__auroreThemeSource = mode;
-        if (themeSourceLabel) themeSourceLabel.textContent = cleanCode;
+      function setThemeSourceLabel(value) {
+        const normalized = normalizeLocationName(value || '');
+        const resolved = normalized || currentLocationCode || getSyncFallbackCode();
+        currentLocationCode = resolved;
+        if (themeSourceLabel) themeSourceLabel.textContent = resolved;
         if (themeLocationBtn) {
-          themeLocationBtn.title = `Location: ${cleanCode} (${mode} theme) — click to re-run detection`;
+          themeLocationBtn.title = `Location: ${resolved} (${currentThemeMode} theme) — click to re-run detection`;
         }
+        return resolved;
+      }
+
+      function updateLocationUI(code, mode) {
+        currentThemeMode = mode;
+        setThemeSourceLabel(code);
+        window.__auroreThemeSource = mode;
       }
 
       function applyThemeState(theme, mode, code) {
         const isDark = theme === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
         currentThemeMode = mode;
-        if (code) {
-          currentLocationCode = code.slice(0, 6);
-          safeStorageSet(LOC_KEY, currentLocationCode);
-        }
+        const resolvedCode = setThemeSourceLabel(code || currentLocationCode);
+        safeStorageSet(LOC_KEY, resolvedCode);
         safeStorageSet(THEME_KEY, isDark ? 'dark' : 'light');
         safeStorageSet(MODE_KEY, mode === 'Manual' ? 'manual' : 'auto');
-        updateLocationUI(currentLocationCode, mode);
+        updateLocationUI(resolvedCode, mode);
       }
 
       function isDarkBySolarCoordinates(lat, lng, date = new Date()) {
@@ -1559,46 +1542,147 @@
         }
       }
 
-      async function enhanceLocationNonBlocking(userTriggered) {
+      function getBrowserCoordinates(timeoutMs = 3000) {
+        return new Promise((resolve) => {
+          if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+            resolve(null);
+            return;
+          }
+          let settled = false;
+          const timer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              resolve(null);
+            }
+          }, timeoutMs);
+
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              resolve(pos.coords || null);
+            },
+            () => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              resolve(null);
+            },
+            { enableHighAccuracy: false, timeout: timeoutMs, maximumAge: 600000 }
+          );
+        });
+      }
+
+      async function reverseGeocode(lat, lng) {
+        const bdc = await fetchWithTimeout(
+          `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=en`,
+          2200
+        );
+        if (bdc) {
+          const code = toCompactLocationCode(
+            bdc.city || bdc.locality || bdc.principalSubdivision || '',
+            bdc.countryCode || '',
+            ''
+          );
+          if (code) return code;
+        }
+
+        const nom = await fetchWithTimeout(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`,
+          2200
+        );
+        if (nom && nom.address) {
+          const addr = nom.address;
+          const code = toCompactLocationCode(
+            addr.city || addr.town || addr.village || addr.county || addr.state || '',
+            addr.country_code || '',
+            ''
+          );
+          if (code) return code;
+        }
+
+        return '';
+      }
+
+      async function detectLocationTheme(userTriggered = false) {
         const syncCode = getSyncFallbackCode();
         const syncDark = getSyncFallbackDark();
 
-        // Immediate synchronous baseline so UI is never stuck
+        // 1. Immediate synchronous baseline so the page never flashes wrong
         if (currentThemeMode !== 'Manual') {
           applyThemeState(syncDark ? 'dark' : 'light', 'Auto', syncCode);
         } else {
           updateLocationUI(currentLocationCode || syncCode, 'Manual');
         }
 
-        // Best-effort non-blocking IP enhancement with strict timeout
-        const ipData = await fetchWithTimeout('https://ipwho.is/', 2200);
-        if (ipData && ipData.success !== false) {
-          const code = toCompactLocationCode(
-            ipData.city || ipData.region || '',
-            ipData.country_code || '',
-            ipData.timezone?.id || ''
-          );
-          const hasCoords = typeof ipData.latitude === 'number' && typeof ipData.longitude === 'number';
-          const darkByIp = hasCoords
-            ? isDarkBySolarCoordinates(ipData.latitude, ipData.longitude)
-            : syncDark;
-
-          if (currentThemeMode !== 'Manual') {
-            applyThemeState(darkByIp ? 'dark' : 'light', 'Auto', code);
-          } else {
-            currentLocationCode = code;
-            safeStorageSet(LOC_KEY, code);
-            updateLocationUI(code, 'Manual');
+        // 2. Browser geolocation + reverse geocoding (BigDataCloud / Nominatim)
+        const coords = await getBrowserCoordinates(2500);
+        if (coords && typeof coords.latitude === 'number' && typeof coords.longitude === 'number') {
+          const geoCode = await reverseGeocode(coords.latitude, coords.longitude);
+          const darkBySolar = isDarkBySolarCoordinates(coords.latitude, coords.longitude);
+          if (geoCode) {
+            if (currentThemeMode !== 'Manual') {
+              applyThemeState(darkBySolar ? 'dark' : 'light', 'Auto', geoCode);
+            } else {
+              safeStorageSet(LOC_KEY, setThemeSourceLabel(geoCode));
+            }
+            if (userTriggered) {
+              showToast(`Detected ${currentLocationCode} (${currentThemeMode} theme)`);
+            }
+            return;
           }
+        }
 
+        // 3. IP geolocation fallback (ipwho.is / ipapi.co)
+        const ipWho = await fetchWithTimeout('https://ipwho.is/', 2200);
+        if (ipWho && ipWho.success !== false) {
+          const ipCode = toCompactLocationCode(
+            ipWho.city || ipWho.region || '',
+            ipWho.country_code || '',
+            ipWho.timezone?.id || ''
+          );
+          const hasCoords = typeof ipWho.latitude === 'number' && typeof ipWho.longitude === 'number';
+          const darkByIp = hasCoords ? isDarkBySolarCoordinates(ipWho.latitude, ipWho.longitude) : syncDark;
+          if (currentThemeMode !== 'Manual') {
+            applyThemeState(darkByIp ? 'dark' : 'light', 'Auto', ipCode);
+          } else {
+            safeStorageSet(LOC_KEY, setThemeSourceLabel(ipCode));
+          }
           if (userTriggered) {
-            showToast(`Detected ${code} (${currentThemeMode} theme)`);
+            showToast(`Detected ${currentLocationCode} (${currentThemeMode} theme)`);
           }
           return;
         }
 
+        const ipApi = await fetchWithTimeout('https://ipapi.co/json/', 2200);
+        if (ipApi && !ipApi.error) {
+          const ipCode = toCompactLocationCode(
+            ipApi.city || ipApi.region || '',
+            ipApi.country_code || '',
+            ipApi.timezone || ''
+          );
+          if (currentThemeMode !== 'Manual') {
+            applyThemeState(syncDark ? 'dark' : 'light', 'Auto', ipCode);
+          } else {
+            safeStorageSet(LOC_KEY, setThemeSourceLabel(ipCode));
+          }
+          if (userTriggered) {
+            showToast(`Detected ${currentLocationCode} (${currentThemeMode} theme)`);
+          }
+          return;
+        }
+
+        // 4. IANA timezone fallback
+        const tzCode = getTimezoneLocationName('');
+        if (currentThemeMode !== 'Manual') {
+          applyThemeState(syncDark ? 'dark' : 'light', 'Auto', tzCode);
+        } else {
+          safeStorageSet(LOC_KEY, setThemeSourceLabel(tzCode));
+        }
+
         if (userTriggered) {
-          showToast(`Using ${currentLocationCode || syncCode} (${currentThemeMode} theme)`);
+          showToast(`Using ${currentLocationCode} (${currentThemeMode} theme)`);
         }
       }
 
@@ -1617,12 +1701,12 @@
         themeLocationBtn.addEventListener('click', () => {
           safeStorageRemove(MODE_KEY);
           currentThemeMode = 'Auto';
-          enhanceLocationNonBlocking(true);
+          detectLocationTheme(true);
         });
       }
 
-      // Non-blocking enhancement on load
-      enhanceLocationNonBlocking(false);
+      // Non-blocking detection on load
+      detectLocationTheme(false);
 
       // ==================== 2. MOBILE MENU TOGGLE ====================
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
