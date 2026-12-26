@@ -77,10 +77,10 @@
         try {
           const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
           if (TZ_CODES[tz]) return TZ_CODES[tz];
-          const tail = (tz.split('/').pop() || '').replace(/[^a-zA-Z]/g, '').toUpperCase();
-          return tail.slice(0, 3) || 'LOC';
+          const tail = (tz.split('/').pop() || '').replace(/[^a-zA-Z]/g, '');
+          return tail.slice(0, 6) || 'Local';
         } catch (e) {
-          return 'LOC';
+          return 'Local';
         }
       }
 
@@ -307,11 +307,11 @@
           <button
             id="themeLocationBtn"
             type="button"
-            title="Detected location code (click to re-run detection)"
-            class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer max-w-[120px]"
+            title="Detected location name (click to re-run detection)"
+            class="hidden sm:inline-flex items-center gap-1.5 w-auto min-w-0 shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer"
           >
             <svg class="w-3.5 h-3.5 text-indigo-500 dark:text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span id="themeSourceLabel" class="truncate">LOC</span>
+            <span id="themeSourceLabel" class="whitespace-nowrap">Local</span>
           </button>
 
           <!-- Dark / Light Mode Toggle -->
@@ -1328,26 +1328,60 @@
       const themeSourceLabel = document.getElementById('themeSourceLabel');
 
       const CITY_CODE_MAP = {
-        hyderabad: 'HYD',
-        guntur: 'GNT',
-        bengaluru: 'BLR',
-        bangalore: 'BLR',
-        mumbai: 'BOM',
-        delhi: 'DEL',
-        'new delhi': 'DEL',
-        chennai: 'MAA',
-        kolkata: 'CCU',
-        pune: 'PNQ',
-        'new york': 'NYC',
-        'san francisco': 'SFO',
-        'los angeles': 'LAX',
-        london: 'UK',
-        berlin: 'DE',
-        paris: 'FR',
-        singapore: 'SG',
-        dubai: 'AE',
-        sydney: 'AU',
-        tokyo: 'JP',
+        hyderabad: 'Hydera',
+        guntur: 'Guntur',
+        bengaluru: 'Bengal',
+        bangalore: 'Bengal',
+        mumbai: 'Mumbai',
+        delhi: 'Delhi',
+        'new delhi': 'Delhi',
+        chennai: 'Chenna',
+        kolkata: 'Kolkat',
+        pune: 'Pune',
+        'new york': 'NewYor',
+        'san francisco': 'SanFra',
+        'los angeles': 'LosAng',
+        london: 'London',
+        berlin: 'Berlin',
+        paris: 'Paris',
+        singapore: 'Singap',
+        dubai: 'Dubai',
+        sydney: 'Sydney',
+        tokyo: 'Tokyo',
+      };
+
+      const COUNTRY_CODE_MAP = {
+        IN: 'India',
+        IND: 'India',
+        US: 'United',
+        USA: 'United',
+        GB: 'London',
+        UK: 'London',
+        DE: 'German',
+        FR: 'France',
+        SG: 'Singap',
+        AE: 'Dubai',
+        AU: 'Austra',
+        CA: 'Canada',
+        JP: 'Japan',
+      };
+
+      const TIMEZONE_CODE_MAP = {
+        'Asia/Kolkata': 'India',
+        'Asia/Calcutta': 'India',
+        'America/New_York': 'NewYor',
+        'America/Chicago': 'Chicag',
+        'America/Denver': 'Denver',
+        'America/Los_Angeles': 'LosAng',
+        'America/Toronto': 'Toront',
+        'Europe/London': 'London',
+        'Europe/Berlin': 'Berlin',
+        'Europe/Paris': 'Paris',
+        'Asia/Singapore': 'Singap',
+        'Asia/Dubai': 'Dubai',
+        'Asia/Tokyo': 'Japan',
+        'Australia/Sydney': 'Sydney',
+        'Australia/Melbourne': 'Melbou',
       };
 
       const COUNTRY_CODE_MAP = {
@@ -1405,11 +1439,41 @@
       }
 
       function toCompactLocationCode(rawCity, rawCountryCode, timezone) {
+        const formatSix = (val) => {
+          const cleaned = (val || '').replace(/[^a-zA-Z]/g, '');
+          if (!cleaned) return '';
+          return cleaned.slice(0, 6);
+        };
+
         const cityNorm = (rawCity || '').trim().toLowerCase();
-        if (cityNorm && CITY_CODE_MAP[cityNorm]) return CITY_CODE_MAP[cityNorm];
+        if (cityNorm && CITY_CODE_MAP[cityNorm]) return formatSix(CITY_CODE_MAP[cityNorm]);
         for (const [key, code] of Object.entries(CITY_CODE_MAP)) {
-          if (cityNorm.includes(key)) return code;
+          if (cityNorm.includes(key)) return formatSix(code);
         }
+        if (cityNorm) {
+          const cityTrimmed = formatSix(rawCity);
+          if (cityTrimmed) return cityTrimmed;
+        }
+
+        const countryUpper = (rawCountryCode || '').trim().toUpperCase();
+        if (countryUpper && COUNTRY_CODE_MAP[countryUpper]) return formatSix(COUNTRY_CODE_MAP[countryUpper]);
+        if (rawCountryCode) {
+          const countryTrimmed = formatSix(rawCountryCode);
+          if (countryTrimmed) return countryTrimmed;
+        }
+
+        const tz = timezone || (() => {
+          try {
+            return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          } catch (e) {
+            return '';
+          }
+        })();
+        if (tz && TIMEZONE_CODE_MAP[tz]) return formatSix(TIMEZONE_CODE_MAP[tz]);
+
+        const tzTail = (tz.split('/').pop() || '').replace(/[^a-zA-Z]/g, '');
+        return formatSix(tzTail) || 'Local';
+      }
 
         const countryUpper = (rawCountryCode || '').trim().toUpperCase();
         if (countryUpper && COUNTRY_CODE_MAP[countryUpper]) return COUNTRY_CODE_MAP[countryUpper];
@@ -1442,7 +1506,7 @@
       let currentThemeMode = safeStorageGet(MODE_KEY) === 'manual' ? 'Manual' : 'Auto';
 
       function updateLocationUI(code, mode) {
-        const cleanCode = (code || getSyncFallbackCode()).toUpperCase();
+        const cleanCode = (code || getSyncFallbackCode()).slice(0, 6);
         window.__auroreThemeSource = mode;
         if (themeSourceLabel) themeSourceLabel.textContent = cleanCode;
         if (themeLocationBtn) {
@@ -1455,7 +1519,7 @@
         document.documentElement.classList.toggle('dark', isDark);
         currentThemeMode = mode;
         if (code) {
-          currentLocationCode = code.toUpperCase();
+          currentLocationCode = code.slice(0, 6);
           safeStorageSet(LOC_KEY, currentLocationCode);
         }
         safeStorageSet(THEME_KEY, isDark ? 'dark' : 'light');
