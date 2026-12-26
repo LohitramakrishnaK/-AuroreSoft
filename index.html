@@ -5,10 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AuroreSoft — Engineering Digital Precision</title>
 
-  <!-- Inline Multi-color SVG Favicon & Theme Color -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='50%25' stop-color='%239333EA'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3ClinearGradient id='d' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2314B8A6'/%3E%3Cstop offset='100%25' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L16 48h8l3.2-7h9.6l3.2 7h8L32 14zm-2.3 21l2.3-5.2 2.3 5.2h-4.6z' fill='%23FFFFFF'/%3E%3Ccircle cx='48' cy='16' r='4.5' fill='url(%23d)' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='50%25' stop-color='%239333EA'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L16 48h8l3.2-7h9.6l3.2 7h8L32 14zm-2.3 21l2.3-5.2 2.3 5.2h-4.6z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description" content="AuroreSoft designs and builds robust integration and software solutions that connect your core systems — from SAP and Salesforce to HR platforms and custom applications using Boomi & SAP CPI." />
+  <meta name="keywords" content="AuroreSoft, Boomi, SAP CPI, iPaaS, API Integrations, Enterprise Integration, Salesforce, Workday, SuccessFactors, Automation" />
+  <meta name="author" content="AuroreSoft" />
   <meta name="theme-color" content="#4F46E5" />
+
+  <!-- Open Graph / Social Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://auroresoft.com/" />
+  <meta property="og:title" content="AuroreSoft — Engineering Digital Precision" />
+  <meta property="og:description" content="New dawn for your digital architecture. Enterprise-grade integrations, Boomi & SAP CPI implementations, and mission-critical automation." />
+  <meta property="og:site_name" content="AuroreSoft" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://auroresoft.com/" />
+  <meta name="twitter:title" content="AuroreSoft — Engineering Digital Precision" />
+  <meta name="twitter:description" content="Secure, scalable and engineered with precision. Enterprise integration fabric across HR, finance, CRM and custom platforms." />
+
+  <!-- Favicon (external favicon.svg + inline SVG data URI fallback) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='50%25' stop-color='%239333EA'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3ClinearGradient id='d' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2314B8A6'/%3E%3Cstop offset='100%25' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L16 48h8l3.2-7h9.6l3.2 7h8L32 14zm-2.3 21l2.3-5.2 2.3 5.2h-4.6z' fill='%23FFFFFF'/%3E%3Ccircle cx='48' cy='16' r='4.5' fill='url(%23d)' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,11 +40,36 @@
     rel="stylesheet"
   />
 
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <script>
+    // Apply saved manual override first, then safe local hour / OS preference
+    (function () {
+      const THEME_KEY = 'auroresoft-theme';
+      const MODE_KEY = 'auroresoft-theme-mode';
+
+      function isNightByLocalHour() {
+        const hour = new Date().getHours();
+        return hour >= 18 || hour < 6;
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        const savedMode = localStorage.getItem(MODE_KEY);
+        if (savedMode === 'manual' && (savedTheme === 'dark' || savedTheme === 'light')) {
+          document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+          window.__auroreThemeSource = 'Manual';
+          return;
+        }
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const shouldBeDark = prefersDark || isNightByLocalHour();
+        document.documentElement.classList.toggle('dark', shouldBeDark);
+        window.__auroreThemeSource = 'Auto';
+      } catch (e) {
+        window.__auroreThemeSource = 'Auto';
+      }
+    })();
+
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -35,6 +79,8 @@
           animation: {
             blob: 'blob 10s infinite',
             'fade-in': 'fadeIn 0.35s ease-out forwards',
+            marquee: 'marquee 32s linear infinite',
+            'flow-pulse': 'flowPulse 2s ease-in-out infinite',
           },
           keyframes: {
             blob: {
@@ -47,6 +93,14 @@
               '0%': { opacity: '0', transform: 'translateY(8px)' },
               '100%': { opacity: '1', transform: 'translateY(0)' },
             },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            flowPulse: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(0.95)' },
+              '50%': { opacity: '1', transform: 'scale(1.12)' },
+            },
           },
         },
       },
@@ -54,17 +108,29 @@
   </script>
 
   <style>
-    /* Glassmorphism & gradient utilities */
+    /* Glassmorphism Navigation */
     .glass-nav {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
+    .dark .glass-nav {
+      background: rgba(2, 6, 23, 0.82);
+    }
+
+    /* Vibrant Hero Gradient Text */
     .gradient-text-hero {
       background: linear-gradient(120deg, #4f46e5 0%, #9333ea 35%, #ec4899 68%, #f97316 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .dark .gradient-text-hero {
+      background: linear-gradient(120deg, #818cf8 0%, #c084fc 35%, #f472b6 68%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Mesh Backgrounds (Light & Dark) */
     .mesh-bg {
       background-color: #faf9ff;
       background-image:
@@ -73,82 +139,189 @@
         radial-gradient(at 78% 72%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
         radial-gradient(at 18% 82%, rgba(249, 115, 22, 0.12) 0px, transparent 45%);
     }
+    .dark .mesh-bg {
+      background-color: #020617;
+      background-image:
+        radial-gradient(at 12% 15%, rgba(99, 102, 241, 0.28) 0px, transparent 50%),
+        radial-gradient(at 85% 10%, rgba(236, 72, 153, 0.22) 0px, transparent 48%),
+        radial-gradient(at 75% 75%, rgba(20, 184, 166, 0.20) 0px, transparent 50%),
+        radial-gradient(at 20% 85%, rgba(249, 115, 22, 0.15) 0px, transparent 45%);
+    }
+
     .animation-delay-2000 { animation-delay: 2s; }
     .animation-delay-4000 { animation-delay: 4s; }
+
+    /* Marquee Pause on Hover */
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Pattern Auto-cycle Progress Bar */
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .pattern-progress-bar {
+      animation: progressFill 5s linear forwards;
+    }
+    .pattern-progress-paused {
+      animation-play-state: paused !important;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FAQ Accordion Smooth Height Transition */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .faq-item[data-open="true"] .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-body-inner {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Active Navigation Link Pill */
+    .nav-link.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(236, 72, 153, 0.14));
+      color: #4f46e5;
+    }
+    .dark .nav-link.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(236, 72, 153, 0.25));
+      color: #e0e7ff;
+    }
+
+    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
+    .dark ::-webkit-scrollbar-track { background: #0f172a; }
     ::-webkit-scrollbar-thumb {
       background: linear-gradient(180deg, #6366f1, #ec4899);
       border-radius: 9999px;
-      border: 2px solid #f1f5f9;
+      border: 2px solid transparent;
+      background-clip: content-box;
     }
   </style>
 </head>
-<body class="font-sans text-slate-900 bg-slate-50 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden">
+<body class="font-sans text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-950 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden transition-colors duration-300">
+
+  <!-- ==================== FLOATING TOAST NOTIFICATION ==================== -->
+  <div
+    id="copyToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
+  >
+    <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-sm font-bold shadow-2xl border border-indigo-400/40">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      <span id="copyToastText">Copied!</span>
+    </div>
+  </div>
 
   <!-- ==================== HEADER / NAVIGATION ==================== -->
-  <header class="sticky top-0 z-50 glass-nav border-b border-indigo-100/80 shadow-sm shadow-indigo-500/5">
+  <header class="sticky top-0 z-50 glass-nav border-b border-indigo-100/80 dark:border-indigo-500/20 shadow-sm shadow-indigo-500/5 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo -->
         <a href="#" class="flex items-center gap-3 group focus:outline-none">
           <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-white font-display font-extrabold text-xl shadow-lg shadow-indigo-500/30 group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300">
             A
-            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-teal-400 to-sky-500 border-2 border-white"></span>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-teal-400 to-sky-500 border-2 border-white dark:border-slate-950"></span>
           </div>
           <div class="flex flex-col leading-tight">
-            <span class="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 bg-clip-text text-transparent">
+            <span class="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent">
               AuroreSoft
             </span>
-            <span class="text-[10px] font-bold tracking-[0.18em] text-slate-500 uppercase">
+            <span class="text-[10px] font-bold tracking-[0.18em] text-slate-500 dark:text-slate-400 uppercase">
               ENGINEERING DIGITAL PRECISION
             </span>
           </div>
         </a>
 
         <!-- Desktop Nav Links -->
-        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-          <a href="#services" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/80 transition-colors">Services</a>
-          <a href="#solutions" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/80 transition-colors">Solutions</a>
-          <a href="#about" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-violet-700 hover:bg-violet-50/80 transition-colors">About</a>
-          <a href="#contact" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-700 hover:bg-orange-50/80 transition-colors">Contact</a>
+        <nav id="desktopNav" class="hidden md:flex items-center gap-1">
+          <a href="#services" data-section="services" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/80 dark:hover:bg-white/5 transition-colors">Services</a>
+          <a href="#solutions" data-section="solutions" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50/80 dark:hover:bg-white/5 transition-colors">Solutions</a>
+          <a href="#patterns" data-section="patterns" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-violet-50/80 dark:hover:bg-white/5 transition-colors">Architecture</a>
+          <a href="#reliability" data-section="reliability" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-50/80 dark:hover:bg-white/5 transition-colors">Reliability</a>
+          <a href="#about" data-section="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-50/80 dark:hover:bg-white/5 transition-colors">About</a>
+          <a href="#contact" data-section="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-orange-700 dark:hover:text-orange-300 hover:bg-orange-50/80 dark:hover:bg-white/5 transition-colors">Contact</a>
         </nav>
 
-        <!-- CTA + Mobile Menu Toggle -->
-        <div class="flex items-center gap-3">
+        <!-- Theme Toggle + CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Location / Auto Theme Detector -->
+          <button
+            id="themeLocationBtn"
+            type="button"
+            title="Detect dark/light mode from your location & sunset/sunrise"
+            class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 text-indigo-500 dark:text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="themeSourceLabel">Auto</span>
+          </button>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="Toggle Dark Mode"
+            title="Toggle Dark / Light theme"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-amber-400/60 hover:scale-105 transition-all duration-200 cursor-pointer"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
           <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:-translate-y-0.5 transition-all duration-200">
             <span>Get in touch</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
 
-          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">
-            <i data-lucide="menu" id="menuOpenIcon" class="w-5 h-5"></i>
-            <i data-lucide="x" id="menuCloseIcon" class="w-5 h-5 hidden"></i>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-colors">
+            <svg id="menuOpenIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg id="menuCloseIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
       </div>
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-indigo-100 bg-white/95 backdrop-blur-lg px-4 pt-3 pb-5 space-y-2 shadow-xl">
-      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Services</a>
-      <a href="#solutions" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Solutions</a>
-      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-violet-50 hover:text-violet-700">About</a>
-      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-700">Contact</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-indigo-100 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+      <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-white/5 hover:text-indigo-700">Services</a>
+      <a href="#solutions" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-white/5 hover:text-emerald-700">Solutions</a>
+      <a href="#patterns" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-violet-50 dark:hover:bg-white/5 hover:text-violet-700">Architecture</a>
+      <a href="#reliability" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-white/5 hover:text-rose-700">Reliability</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-white/5 hover:text-amber-700">About</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-white/5 hover:text-orange-700">Contact</a>
       <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 mt-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-md">
         <span>Get in touch</span>
-        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
   </header>
 
   <main>
     <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative mesh-bg overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-indigo-100/70">
+    <section class="relative mesh-bg overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-24 border-b border-indigo-100/70 dark:border-indigo-500/15 transition-colors duration-300">
       <!-- Animated Multi-Color Blobs -->
-      <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-indigo-400/25 mix-blend-multiply filter blur-3xl animate-blob"></div>
-      <div class="pointer-events-none absolute top-10 -right-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-pink-400/25 mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-      <div class="pointer-events-none absolute -bottom-24 left-1/3 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-teal-300/25 mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+      <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-indigo-400/25 dark:bg-indigo-600/25 mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob"></div>
+      <div class="pointer-events-none absolute top-10 -right-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-pink-400/25 dark:bg-pink-600/20 mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-2000"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-1/3 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-teal-300/25 dark:bg-teal-500/20 mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-4000"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -156,60 +329,60 @@
           <!-- Hero Left Column -->
           <div class="lg:col-span-7 space-y-6">
             <!-- Badge -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-indigo-200 shadow-sm shadow-indigo-500/10">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 border border-indigo-200 dark:border-indigo-500/40 shadow-sm shadow-indigo-500/10">
               <span class="relative flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-r from-indigo-500 to-emerald-500"></span>
               </span>
-              <span class="text-sm font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">AuroreSoft</span>
+              <span class="text-sm font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-300 dark:to-purple-300 bg-clip-text text-transparent">AuroreSoft</span>
             </div>
 
             <!-- Headline -->
-            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-slate-900">
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-slate-900 dark:text-white">
               <span class="gradient-text-hero">Engineering Digital Precision</span> for modern enterprises.
             </h1>
 
             <!-- Subheadline -->
-            <p class="font-display text-lg sm:text-xl font-bold text-teal-700 flex items-center gap-2">
-              <i data-lucide="sunrise" class="w-5 h-5 text-amber-500 shrink-0"></i>
+            <p class="font-display text-lg sm:text-xl font-bold text-teal-700 dark:text-teal-300 flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>
               <span>New dawn for your digital architecture.</span>
             </p>
 
             <!-- Description -->
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
               AuroreSoft designs and builds robust integration and software solutions that connect your core systems — from SAP and Salesforce to HR platforms and custom applications. Secure, scalable and engineered with precision.
             </p>
 
             <!-- Buttons -->
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-orange-500 hover:from-indigo-500 hover:via-violet-500 hover:to-orange-400 shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all duration-200">
-                <i data-lucide="calendar" class="w-4 h-4"></i>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
                 <span>Schedule a call</span>
               </a>
-              <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-indigo-700 bg-white border-2 border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50 shadow-sm hover:-translate-y-0.5 transition-all duration-200">
+              <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-indigo-700 dark:text-indigo-200 bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-500/40 hover:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-800 shadow-sm hover:-translate-y-0.5 transition-all duration-200">
                 <span>View services</span>
-                <i data-lucide="arrow-down-right" class="w-4 h-4 text-pink-500"></i>
+                <svg class="w-4 h-4 text-pink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
               </a>
             </div>
 
-            <!-- Live Clock Widget: Indian Standard Time in Multi-color Gradient Border Glass Card -->
+            <!-- Live Clock Widget: Indian Standard Time -->
             <div class="pt-2">
               <div class="inline-block rounded-2xl p-[2px] bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-orange-400 shadow-lg shadow-purple-500/15">
-                <div class="inline-flex flex-wrap items-center gap-3 sm:gap-4 px-4 py-3 rounded-[14px] bg-white/90 backdrop-blur-md">
+                <div class="inline-flex flex-wrap items-center gap-3 sm:gap-4 px-4 py-3 rounded-[14px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
                   <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
-                    <i data-lucide="clock" class="w-5 h-5"></i>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                   </div>
                   <div>
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
                       <span>Indian Standard Time</span>
-                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px]">
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px]">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                         IST
                       </span>
                     </div>
                     <div class="flex flex-wrap items-baseline gap-2.5">
-                      <span id="heroIstTime" class="font-display font-extrabold text-xl text-slate-900 tabular-nums tracking-tight">--:--:--</span>
-                      <span id="heroIstDate" class="text-xs font-medium text-slate-500">Loading date...</span>
+                      <span id="heroIstTime" class="font-display font-extrabold text-xl text-slate-900 dark:text-white tabular-nums tracking-tight">--:--:--</span>
+                      <span id="heroIstDate" class="text-xs font-medium text-slate-500 dark:text-slate-400">Loading date...</span>
                     </div>
                   </div>
                 </div>
@@ -218,17 +391,17 @@
 
             <!-- Tech Badges -->
             <div class="pt-3 space-y-3">
-              <p class="text-sm text-slate-600 font-medium max-w-2xl">
+              <p class="text-sm text-slate-600 dark:text-slate-400 font-medium max-w-2xl">
                 Trusted for enterprise-grade integrations, Boomi &amp; SAP CPI implementations, and mission-critical automation.
               </p>
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-400/30">
                   <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Boomi
                 </span>
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-400/30">
                   <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> SAP CPI
                 </span>
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-teal-100 dark:bg-teal-500/20 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-400/30">
                   <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> API Integrations
                 </span>
               </div>
@@ -239,7 +412,6 @@
           <div class="lg:col-span-5">
             <div class="relative rounded-3xl p-[2px] bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-orange-400 shadow-2xl shadow-indigo-500/20 hover:shadow-purple-500/30 transition-shadow duration-300">
               <div class="rounded-[22px] bg-slate-950 text-white p-6 sm:p-8 relative overflow-hidden">
-                <!-- Internal glows -->
                 <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-indigo-600/30 blur-3xl"></div>
                 <div class="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-pink-600/25 blur-3xl"></div>
 
@@ -251,7 +423,7 @@
                       <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300 uppercase">ENGINEERING DIGITAL PRECISION</div>
                     </div>
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center shadow-lg">
-                      <i data-lucide="network" class="w-5 h-5 text-white"></i>
+                      <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
                     </div>
                   </div>
 
@@ -274,42 +446,42 @@
 
                   <!-- Experience Metrics Cards -->
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                    <!-- Metric 1: 10 + yrs -->
+                    <!-- Metric 1: 10+ yrs -->
                     <div class="group rounded-2xl bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-white/5 border border-amber-400/35 hover:border-amber-300/70 p-4 backdrop-blur-md shadow-lg shadow-amber-500/10 hover:-translate-y-0.5 transition-all duration-300">
                       <div class="flex items-center justify-between mb-2">
                         <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center shadow-md shadow-amber-500/25 group-hover:scale-105 transition-transform">
-                          <i data-lucide="award" class="w-4 h-4"></i>
+                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
                         </span>
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
                       </div>
-                      <div class="font-display font-extrabold text-xl xl:text-2xl tabular-nums tracking-tight bg-gradient-to-r from-amber-200 via-amber-300 to-orange-400 bg-clip-text text-transparent">10 + yrs</div>
+                      <div class="font-display font-extrabold text-xl xl:text-2xl tabular-nums tracking-tight bg-gradient-to-r from-amber-200 via-amber-300 to-orange-400 bg-clip-text text-transparent">10+ yrs</div>
                       <div class="text-xs font-medium text-amber-100/80 mt-0.5 leading-snug">integration experience</div>
                     </div>
 
-                    <!-- Metric 2: 24 / 7 -->
+                    <!-- Metric 2: 24/7 -->
                     <div class="group rounded-2xl bg-gradient-to-br from-cyan-500/15 via-sky-500/10 to-white/5 border border-cyan-400/35 hover:border-cyan-300/70 p-4 backdrop-blur-md shadow-lg shadow-cyan-500/10 hover:-translate-y-0.5 transition-all duration-300">
                       <div class="flex items-center justify-between mb-2">
                         <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-sky-500 text-slate-950 flex items-center justify-center shadow-md shadow-cyan-500/25 group-hover:scale-105 transition-transform">
-                          <i data-lucide="activity" class="w-4 h-4"></i>
+                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
                         </span>
                         <span class="relative flex h-2 w-2">
                           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75"></span>
                           <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
                         </span>
                       </div>
-                      <div class="font-display font-extrabold text-xl xl:text-2xl tabular-nums tracking-tight bg-gradient-to-r from-cyan-200 via-cyan-300 to-sky-400 bg-clip-text text-transparent">24 / 7</div>
+                      <div class="font-display font-extrabold text-xl xl:text-2xl tabular-nums tracking-tight bg-gradient-to-r from-cyan-200 via-cyan-300 to-sky-400 bg-clip-text text-transparent">24/7</div>
                       <div class="text-xs font-medium text-cyan-100/80 mt-0.5 leading-snug">monitored flows</div>
                     </div>
 
-                    <!-- Metric 3: 99.9 % -->
+                    <!-- Metric 3: 99.9% -->
                     <div class="group rounded-2xl bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-white/5 border border-emerald-400/35 hover:border-emerald-300/70 p-4 backdrop-blur-md shadow-lg shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-300">
                       <div class="flex items-center justify-between mb-2">
                         <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 flex items-center justify-center shadow-md shadow-emerald-500/25 group-hover:scale-105 transition-transform">
-                          <i data-lucide="shield-check" class="w-4 h-4"></i>
+                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
                         </span>
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
                       </div>
-                      <div class="font-display font-extrabold text-xl xl:text-2xl tabular-nums tracking-tight bg-gradient-to-r from-emerald-200 via-emerald-300 to-teal-400 bg-clip-text text-transparent">99.9 %</div>
+                      <div class="font-display font-extrabold text-xl xl:text-2xl tabular-nums tracking-tight bg-gradient-to-r from-emerald-200 via-emerald-300 to-teal-400 bg-clip-text text-transparent">99.9%</div>
                       <div class="text-xs font-medium text-emerald-100/80 mt-0.5 leading-snug">uptime design target</div>
                     </div>
                   </div>
@@ -322,71 +494,95 @@
       </div>
     </section>
 
+    <!-- ==================== TECH STACK & PLATFORMS MARQUEE ==================== -->
+    <section aria-label="Connected Platforms & Technologies" class="relative py-5 bg-white dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 overflow-hidden transition-colors duration-300">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white dark:from-slate-900 to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white dark:from-slate-900 to-transparent z-10"></div>
+
+      <div class="flex w-max animate-marquee marquee-track gap-4 sm:gap-5 px-4">
+        <div class="flex items-center gap-4 sm:gap-5 shrink-0">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-400/30">Boomi</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-200/80 dark:border-amber-400/30">SAP CPI</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-200 border border-sky-200/80 dark:border-sky-400/30">Salesforce</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-200 border border-violet-200/80 dark:border-violet-400/30">Workday</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pink-50 dark:bg-pink-500/15 text-pink-700 dark:text-pink-200 border border-pink-200/80 dark:border-pink-400/30">SuccessFactors</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-orange-50 dark:bg-orange-500/15 text-orange-700 dark:text-orange-200 border border-orange-200/80 dark:border-orange-400/30">JDE</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-200 border border-teal-200/80 dark:border-teal-400/30">REST / SOAP</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-400/30">Groovy</span>
+        </div>
+        <div class="flex items-center gap-4 sm:gap-5 shrink-0" aria-hidden="true">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-400/30">Boomi</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-200/80 dark:border-amber-400/30">SAP CPI</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-200 border border-sky-200/80 dark:border-sky-400/30">Salesforce</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-200 border border-violet-200/80 dark:border-violet-400/30">Workday</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pink-50 dark:bg-pink-500/15 text-pink-700 dark:text-pink-200 border border-pink-200/80 dark:border-pink-400/30">SuccessFactors</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-orange-50 dark:bg-orange-500/15 text-orange-700 dark:text-orange-200 border border-orange-200/80 dark:border-orange-400/30">JDE</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-200 border border-teal-200/80 dark:border-teal-400/30">REST / SOAP</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-400/30">Groovy</span>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== SERVICES SECTION ==================== -->
-    <section id="services" class="py-20 lg:py-28 bg-white relative">
+    <section id="services" class="py-20 lg:py-28 bg-white dark:bg-slate-950 relative transition-colors duration-300">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-700 border border-indigo-200">
+        <div class="reveal max-w-3xl mx-auto text-center space-y-4 mb-14">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-400/30">
             Services
           </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
             What AuroreSoft Delivers
           </h2>
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             From integration strategy to hands-on implementation, we help you ship resilient digital systems that actually work in production.
           </p>
         </div>
 
-        <!-- 3 Colorful Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
-          <!-- Card 1 -->
-          <div class="group relative rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-indigo-50 via-white to-sky-50 border border-indigo-200/80 shadow-lg shadow-indigo-500/5 hover:shadow-xl hover:shadow-indigo-500/15 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+          <div class="reveal group relative rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-indigo-50 via-white to-sky-50 dark:from-indigo-950/50 dark:via-slate-900 dark:to-sky-950/40 border border-indigo-200/80 dark:border-indigo-500/30 shadow-lg shadow-indigo-500/5 hover:shadow-xl hover:shadow-indigo-500/15 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 to-sky-500"></div>
             <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-6 group-hover:scale-110 transition-transform">
-              <i data-lucide="layers" class="w-7 h-7"></i>
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
             </div>
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-indigo-100 text-indigo-700 mb-3">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200 mb-3">
               INTEGRATION
             </span>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-3">
               iPaaS &amp; API Integrations
             </h3>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Design and build integration flows using Boomi, SAP CPI and REST/SOAP APIs. Real-time, scheduled and event-based patterns for critical business processes.
             </p>
           </div>
 
-          <!-- Card 2 -->
-          <div class="group relative rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-orange-50 via-white to-amber-50 border border-orange-200/80 shadow-lg shadow-orange-500/5 hover:shadow-xl hover:shadow-orange-500/15 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+          <div class="reveal group relative rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-orange-50 via-white to-amber-50 dark:from-orange-950/40 dark:via-slate-900 dark:to-amber-950/30 border border-orange-200/80 dark:border-orange-500/30 shadow-lg shadow-orange-500/5 hover:shadow-xl hover:shadow-orange-500/15 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 to-amber-400"></div>
             <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/30 mb-6 group-hover:scale-110 transition-transform">
-              <i data-lucide="zap" class="w-7 h-7"></i>
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-orange-100 text-orange-700 mb-3">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-200 mb-3">
               AUTOMATION
             </span>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-3">
               Workflow &amp; Process Automation
             </h3>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Automate repetitive operations, data syncs and approvals. Reduce manual touch points and harden your processes with robust exception handling.
             </p>
           </div>
 
-          <!-- Card 3 -->
-          <div class="group relative rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-emerald-50 via-white to-teal-50 border border-emerald-200/80 shadow-lg shadow-emerald-500/5 hover:shadow-xl hover:shadow-emerald-500/15 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+          <div class="reveal group relative rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-emerald-950/40 dark:via-slate-900 dark:to-teal-950/40 border border-emerald-200/80 dark:border-emerald-500/30 shadow-lg shadow-emerald-500/5 hover:shadow-xl hover:shadow-emerald-500/15 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
             <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 mb-6 group-hover:scale-110 transition-transform">
-              <i data-lucide="code-2" class="w-7 h-7"></i>
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
             </div>
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-emerald-100 text-emerald-700 mb-3">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-200 mb-3">
               ENGINEERING
             </span>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-3">
               Custom Software &amp; Extensions
             </h3>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Develop custom services, adapters and extension logic using Groovy, JavaScript and cloud-native patterns tuned to your landscape.
             </p>
           </div>
@@ -395,73 +591,68 @@
     </section>
 
     <!-- ==================== SOLUTIONS SECTION ==================== -->
-    <section id="solutions" class="py-20 lg:py-28 bg-gradient-to-b from-slate-50 via-purple-50/40 to-sky-50/50 border-y border-slate-200/70">
+    <section id="solutions" class="py-20 lg:py-28 bg-gradient-to-b from-slate-50 via-purple-50/40 to-sky-50/50 dark:from-slate-900 dark:via-purple-950/20 dark:to-slate-950 border-y border-slate-200/70 dark:border-slate-800 transition-colors duration-300">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-teal-100 text-teal-700 border border-teal-200">
+        <div class="reveal max-w-3xl mx-auto text-center space-y-4 mb-14">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-teal-100 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-400/30">
             Solutions
           </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
             Focused on Connected Platforms
           </h2>
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             AuroreSoft specialises in integrating modern SaaS platforms and enterprise systems, putting data where it needs to be — reliably and securely.
           </p>
         </div>
 
-        <!-- 3 Colorful Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
-          <!-- Solution 1 -->
-          <div class="group rounded-3xl p-7 sm:p-8 bg-white border border-violet-200 shadow-lg shadow-violet-500/5 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-1.5 transition-all duration-300">
+          <div class="reveal group rounded-3xl p-7 sm:p-8 bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-500/30 shadow-lg shadow-violet-500/5 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-1.5 transition-all duration-300">
             <div class="flex items-center justify-between mb-6">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-gradient-to-r from-violet-100 to-fuchsia-100 text-violet-800 border border-violet-200">
+              <span class="px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-gradient-to-r from-violet-100 to-fuchsia-100 dark:from-violet-500/25 dark:to-fuchsia-500/25 text-violet-800 dark:text-violet-200 border border-violet-200 dark:border-violet-400/30">
                 HR &amp; PEOPLE
               </span>
-              <div class="w-11 h-11 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-violet-600 group-hover:to-fuchsia-500 group-hover:text-white transition-all">
-                <i data-lucide="users" class="w-5 h-5"></i>
+              <div class="w-11 h-11 rounded-2xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-violet-600 group-hover:to-fuchsia-500 group-hover:text-white transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
             </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-3">
               HR Systems Integration
             </h3>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               SuccessFactors, Workday and core HR integrated with payroll, identity providers and downstream reporting systems.
             </p>
           </div>
 
-          <!-- Solution 2 -->
-          <div class="group rounded-3xl p-7 sm:p-8 bg-white border border-pink-200 shadow-lg shadow-pink-500/5 hover:border-pink-400 hover:shadow-xl hover:shadow-pink-500/15 hover:-translate-y-1.5 transition-all duration-300">
+          <div class="reveal group rounded-3xl p-7 sm:p-8 bg-white dark:bg-slate-900 border border-pink-200 dark:border-pink-500/30 shadow-lg shadow-pink-500/5 hover:border-pink-400 hover:shadow-xl hover:shadow-pink-500/15 hover:-translate-y-1.5 transition-all duration-300">
             <div class="flex items-center justify-between mb-6">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-gradient-to-r from-pink-100 to-rose-100 text-pink-800 border border-pink-200">
+              <span class="px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-gradient-to-r from-pink-100 to-rose-100 dark:from-pink-500/25 dark:to-rose-500/25 text-pink-800 dark:text-pink-200 border border-pink-200 dark:border-pink-400/30">
                 CRM &amp; SALES
               </span>
-              <div class="w-11 h-11 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-pink-500 group-hover:to-rose-500 group-hover:text-white transition-all">
-                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              <div class="w-11 h-11 rounded-2xl bg-pink-100 dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-pink-500 group-hover:to-rose-500 group-hover:text-white transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
               </div>
             </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-3">
               Salesforce &amp; CRM
             </h3>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Keep leads, accounts, opportunities and orders in sync between Salesforce and ERP, billing and support systems.
             </p>
           </div>
 
-          <!-- Solution 3 -->
-          <div class="group rounded-3xl p-7 sm:p-8 bg-white border border-sky-200 shadow-lg shadow-sky-500/5 hover:border-sky-400 hover:shadow-xl hover:shadow-sky-500/15 hover:-translate-y-1.5 transition-all duration-300">
+          <div class="reveal group rounded-3xl p-7 sm:p-8 bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-500/30 shadow-lg shadow-sky-500/5 hover:border-sky-400 hover:shadow-xl hover:shadow-sky-500/15 hover:-translate-y-1.5 transition-all duration-300">
             <div class="flex items-center justify-between mb-6">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-gradient-to-r from-sky-100 to-cyan-100 text-sky-800 border border-sky-200">
+              <span class="px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-gradient-to-r from-sky-100 to-cyan-100 dark:from-sky-500/25 dark:to-cyan-500/25 text-sky-800 dark:text-sky-200 border border-sky-200 dark:border-sky-400/30">
                 DATA
               </span>
-              <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-sky-500 group-hover:to-blue-600 group-hover:text-white transition-all">
-                <i data-lucide="activity" class="w-5 h-5"></i>
+              <div class="w-11 h-11 rounded-2xl bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-sky-500 group-hover:to-blue-600 group-hover:text-white transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
               </div>
             </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-3">
               Data Reliability &amp; Monitoring
             </h3>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Observability, alerting and recoverable flows so that failures are visible, actionable and never silently corrupt data.
             </p>
           </div>
@@ -470,56 +661,65 @@
     </section>
 
     <!-- ==================== ARCHITECTURE / INTEGRATION PATTERNS ==================== -->
-    <section id="patterns" class="py-20 lg:py-28 bg-white">
+    <section id="patterns" class="py-20 lg:py-28 bg-white dark:bg-slate-950 transition-colors duration-300">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="max-w-3xl mx-auto text-center space-y-4 mb-12">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-violet-100 text-violet-700 border border-violet-200">
-            Architecture
-          </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
+        <div class="reveal max-w-3xl mx-auto text-center space-y-4 mb-10">
+          <div class="flex items-center justify-center gap-3 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-400/30">
+              Architecture
+            </span>
+            <button
+              id="patternAutoToggle"
+              type="button"
+              aria-label="Toggle auto-cycling integration patterns"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-violet-400 transition cursor-pointer"
+            >
+              <svg id="patternAutoIcon" class="w-3.5 h-3.5 text-violet-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg>
+              <span id="patternAutoLabel">Auto</span>
+            </button>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
             Integration Patterns
           </h2>
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             Different business problems require different integration patterns. Each pattern below is selected intentionally — not by habit.
           </p>
         </div>
 
-        <!-- Interactive Tabs -->
-        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" role="tablist" aria-label="Integration Patterns">
-          <button type="button" data-pattern="realtime" role="tab" aria-selected="true" class="pattern-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer shadow-md">
-            <span>🔁</span>
-            <span>Real-time</span>
-          </button>
-          <button type="button" data-pattern="batch" role="tab" aria-selected="false" class="pattern-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer">
-            <span>⏱</span>
-            <span>Batch</span>
-          </button>
-          <button type="button" data-pattern="event" role="tab" aria-selected="false" class="pattern-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer">
-            <span>⚡</span>
-            <span>Event-driven</span>
-          </button>
-          <button type="button" data-pattern="hybrid" role="tab" aria-selected="false" class="pattern-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer">
-            <span>🧠</span>
-            <span>Hybrid</span>
-          </button>
-        </div>
+        <div id="patternsInteractiveZone" class="reveal">
+          <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" role="tablist" aria-label="Integration Patterns">
+            <button type="button" data-pattern="realtime" role="tab" aria-selected="true" class="pattern-tab relative overflow-hidden inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer shadow-md">
+              <span>🔁</span>
+              <span>Real-time</span>
+            </button>
+            <button type="button" data-pattern="batch" role="tab" aria-selected="false" class="pattern-tab relative overflow-hidden inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer">
+              <span>⏱</span>
+              <span>Batch</span>
+            </button>
+            <button type="button" data-pattern="event" role="tab" aria-selected="false" class="pattern-tab relative overflow-hidden inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer">
+              <span>⚡</span>
+              <span>Event-driven</span>
+            </button>
+            <button type="button" data-pattern="hybrid" role="tab" aria-selected="false" class="pattern-tab relative overflow-hidden inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer">
+              <span>🧠</span>
+              <span>Hybrid</span>
+            </button>
+          </div>
 
-        <!-- Dynamic Details Card -->
-        <div id="patternCardWrapper" class="rounded-3xl p-[2px] bg-gradient-to-br from-indigo-500 via-purple-500 to-sky-500 shadow-2xl shadow-indigo-500/15 transition-all duration-300">
-          <div id="patternContent" class="rounded-[22px] bg-white p-6 sm:p-10 animate-fade-in"></div>
+          <div id="patternCardWrapper" class="rounded-3xl p-[2px] bg-gradient-to-br from-indigo-500 via-purple-500 to-sky-500 shadow-2xl shadow-indigo-500/15 transition-all duration-300">
+            <div id="patternContent" class="rounded-[22px] bg-white dark:bg-slate-900 p-6 sm:p-10 animate-fade-in"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== RELIABILITY SECTION ==================== -->
+    <!-- ==================== INTERACTIVE RELIABILITY STEPPER ==================== -->
     <section id="reliability" class="py-20 lg:py-28 bg-slate-950 text-white relative overflow-hidden">
       <div class="pointer-events-none absolute top-0 left-1/4 w-96 h-96 bg-rose-600/20 rounded-full blur-3xl"></div>
       <div class="pointer-events-none absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+        <div class="reveal max-w-3xl mx-auto text-center space-y-4 mb-16">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/30">
             Reliability
           </span>
@@ -531,125 +731,311 @@
           </p>
         </div>
 
-        <!-- 4 Connected Flow Steps -->
-        <div class="grid grid-cols-1 lg:grid-cols-7 gap-4 lg:gap-2 items-stretch">
-          <!-- Step 1 -->
-          <div class="lg:col-span-1 flex-1 rounded-3xl p-6 bg-gradient-to-br from-rose-500/20 to-red-600/10 border border-rose-400/40 backdrop-blur-sm hover:-translate-y-1 transition-transform">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-7 gap-4 lg:gap-2 items-stretch">
+          <button type="button" data-step="0" class="reliability-step text-left rounded-3xl p-6 bg-gradient-to-br from-rose-500/20 to-red-600/10 border-2 border-rose-400/80 ring-2 ring-rose-400/30 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
             <div class="flex items-center justify-between mb-4">
               <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">1</span>
-              <i data-lucide="shield-alert" class="w-5 h-5 text-rose-300"></i>
+              <svg class="w-5 h-5 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
             </div>
             <h3 class="font-display font-bold text-lg text-white mb-2">Failure detected</h3>
             <p class="text-sm text-rose-100/80 leading-relaxed">
               Timeouts, validation errors, auth failures or downstream outages are detected immediately.
             </p>
+          </button>
+
+          <div class="flex items-center justify-center py-1 lg:py-0">
+            <span class="lg:hidden text-amber-400 font-bold text-2xl animate-flow-pulse">↓</span>
+            <span class="hidden lg:inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-rose-400 animate-flow-pulse"></span>
+              <span class="w-4 h-0.5 bg-gradient-to-r from-rose-400 to-amber-400"></span>
+              <span class="text-amber-400 font-bold text-lg">›</span>
+            </span>
           </div>
 
-          <div class="flex items-center justify-center py-1 lg:py-0 text-amber-400 font-bold text-2xl">
-            <span class="lg:hidden">↓</span>
-            <span class="hidden lg:inline">→</span>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="lg:col-span-1 rounded-3xl p-6 bg-gradient-to-br from-amber-500/20 to-orange-600/10 border border-amber-400/40 backdrop-blur-sm hover:-translate-y-1 transition-transform">
+          <button type="button" data-step="1" class="reliability-step text-left rounded-3xl p-6 bg-gradient-to-br from-amber-500/20 to-orange-600/10 border border-amber-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
             <div class="flex items-center justify-between mb-4">
               <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center shadow-lg">2</span>
-              <i data-lucide="refresh-cw" class="w-5 h-5 text-amber-300"></i>
+              <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
             </div>
             <h3 class="font-display font-bold text-lg text-white mb-2">Retry policy</h3>
             <p class="text-sm text-amber-100/80 leading-relaxed">
               Configurable retries with backoff ensure transient issues recover automatically.
             </p>
+          </button>
+
+          <div class="flex items-center justify-center py-1 lg:py-0">
+            <span class="lg:hidden text-violet-400 font-bold text-2xl animate-flow-pulse">↓</span>
+            <span class="hidden lg:inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-flow-pulse"></span>
+              <span class="w-4 h-0.5 bg-gradient-to-r from-amber-400 to-violet-400"></span>
+              <span class="text-violet-400 font-bold text-lg">›</span>
+            </span>
           </div>
 
-          <div class="flex items-center justify-center py-1 lg:py-0 text-violet-400 font-bold text-2xl">
-            <span class="lg:hidden">↓</span>
-            <span class="hidden lg:inline">→</span>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="lg:col-span-1 rounded-3xl p-6 bg-gradient-to-br from-violet-500/20 to-purple-600/10 border border-violet-400/40 backdrop-blur-sm hover:-translate-y-1 transition-transform">
+          <button type="button" data-step="2" class="reliability-step text-left rounded-3xl p-6 bg-gradient-to-br from-violet-500/20 to-purple-600/10 border border-violet-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
             <div class="flex items-center justify-between mb-4">
               <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">3</span>
-              <i data-lucide="inbox" class="w-5 h-5 text-violet-300"></i>
+              <svg class="w-5 h-5 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
             </div>
             <h3 class="font-display font-bold text-lg text-white mb-2">Dead letter queue</h3>
             <p class="text-sm text-violet-100/80 leading-relaxed">
               Unrecoverable messages are isolated safely for analysis and controlled reprocessing.
             </p>
+          </button>
+
+          <div class="flex items-center justify-center py-1 lg:py-0">
+            <span class="lg:hidden text-emerald-400 font-bold text-2xl animate-flow-pulse">↓</span>
+            <span class="hidden lg:inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-violet-400 animate-flow-pulse"></span>
+              <span class="w-4 h-0.5 bg-gradient-to-r from-violet-400 to-emerald-400"></span>
+              <span class="text-emerald-400 font-bold text-lg">›</span>
+            </span>
           </div>
 
-          <div class="flex items-center justify-center py-1 lg:py-0 text-emerald-400 font-bold text-2xl">
-            <span class="lg:hidden">↓</span>
-            <span class="hidden lg:inline">→</span>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="lg:col-span-1 rounded-3xl p-6 bg-gradient-to-br from-emerald-500/20 to-teal-600/10 border border-emerald-400/40 backdrop-blur-sm hover:-translate-y-1 transition-transform">
+          <button type="button" data-step="3" class="reliability-step text-left rounded-3xl p-6 bg-gradient-to-br from-emerald-500/20 to-teal-600/10 border border-emerald-400/35 backdrop-blur-sm hover:-translate-y-1 transition-all duration-200 cursor-pointer">
             <div class="flex items-center justify-between mb-4">
               <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center shadow-lg">4</span>
-              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-300"></i>
+              <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
             <h3 class="font-display font-bold text-lg text-white mb-2">Alert &amp; recovery</h3>
             <p class="text-sm text-emerald-100/80 leading-relaxed">
               Alerts trigger investigation, fixes are applied, and impacted data is replayed.
             </p>
+          </button>
+        </div>
+
+        <div id="reliabilityDetailWrapper" class="reveal mt-8 rounded-3xl p-[2px] bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 shadow-2xl">
+          <div id="reliabilityDetailContent" class="rounded-[22px] bg-slate-900/95 backdrop-blur-xl p-6 sm:p-8 animate-fade-in"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CASE STUDIES / PROJECT HIGHLIGHTS ==================== -->
+    <section id="case-studies" class="py-20 lg:py-28 bg-gradient-to-b from-white via-rose-50/30 to-indigo-50/30 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-3xl mx-auto text-center space-y-4 mb-14">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pink-100 dark:bg-pink-500/20 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-400/30">
+            Case Studies
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
+            Project Highlights
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            Anonymized real-world architecture engagements showing how practical integration design solves operational bottlenecks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+          <div class="reveal group relative rounded-3xl p-7 bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-500/30 shadow-lg hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-violet-500 to-sky-500"></div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200">
+                CPQ → ERP
+              </span>
+              <svg class="w-5 h-5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-4">
+              CPQ-to-ERP Order Sync
+            </h3>
+            <div class="space-y-3 text-sm flex-1">
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Challenge</div>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Manual re-entry of approved quotes into ERP caused billing delays and pricing mismatches.</p>
+              </div>
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Pattern Used</div>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Real-time REST API + Boomi orchestration with schema validation and idempotent retries.</p>
+              </div>
+              <div class="rounded-2xl bg-indigo-50/80 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-400/20 p-3.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Outcome</div>
+                <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5">Near-instant order creation with zero duplicate postings and full audit traceability.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal group relative rounded-3xl p-7 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-500/30 shadow-lg hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-200">
+                HR → PAYROLL
+              </span>
+              <svg class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-4">
+              HR-to-Payroll Automation
+            </h3>
+            <div class="space-y-3 text-sm flex-1">
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Challenge</div>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Regional employee changes from SuccessFactors required fragile spreadsheet exports every cycle.</p>
+              </div>
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Pattern Used</div>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Scheduled Batch delta sync via SAP CPI with Groovy mapping and record-level DLQ isolation.</p>
+              </div>
+              <div class="rounded-2xl bg-emerald-50/80 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-400/20 p-3.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Outcome</div>
+                <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5">Eliminated manual payroll prep and flagged bad employee records before pay-run cutoffs.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal group relative rounded-3xl p-7 bg-white dark:bg-slate-900 border border-orange-200/80 dark:border-orange-500/30 shadow-lg hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 via-pink-500 to-rose-500"></div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-200">
+                EVENTS
+              </span>
+              <svg class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-4">
+              Event-Driven Order Notifications
+            </h3>
+            <div class="space-y-3 text-sm flex-1">
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Challenge</div>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Polling ERP every few minutes overloaded APIs while customers still saw stale shipment status.</p>
+              </div>
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">Pattern Used</div>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Event-driven webhooks &amp; durable message queues fanning out updates to Salesforce and support portals.</p>
+              </div>
+              <div class="rounded-2xl bg-orange-50/80 dark:bg-orange-500/10 border border-orange-100 dark:border-orange-400/20 p-3.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Outcome</div>
+                <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5">Cut unnecessary API calls dramatically and delivered real-time status visibility to customers.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== ABOUT SECTION ==================== -->
-    <section id="about" class="py-20 lg:py-28 bg-gradient-to-b from-white via-indigo-50/40 to-white">
+    <section id="about" class="py-20 lg:py-28 bg-gradient-to-b from-white via-indigo-50/40 to-white dark:from-slate-950 dark:via-indigo-950/20 dark:to-slate-950 border-t border-slate-200/70 dark:border-slate-800 transition-colors duration-300">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-5 space-y-5">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200">
+          <div class="reveal lg:col-span-5 space-y-5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-400/30">
               About
             </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
               Why AuroreSoft
             </h2>
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
               AuroreSoft is led by an integration specialist with real-world experience delivering Boomi and SAP CPI projects for global enterprises.
             </p>
           </div>
 
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div class="rounded-3xl p-6 bg-white border border-indigo-200 shadow-md shadow-indigo-500/5 hover:-translate-y-1 transition-transform">
+            <div class="reveal rounded-3xl p-6 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-500/30 shadow-md shadow-indigo-500/5 hover:-translate-y-1 transition-transform">
               <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center mb-4 shadow-sm">
-                <i data-lucide="compass" class="w-5 h-5"></i>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
               </div>
-              <p class="font-semibold text-slate-800 leading-relaxed">
+              <p class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
                 End-to-end ownership: design, build, test, deploy and support.
               </p>
             </div>
 
-            <div class="rounded-3xl p-6 bg-white border border-pink-200 shadow-md shadow-pink-500/5 hover:-translate-y-1 transition-transform">
+            <div class="reveal rounded-3xl p-6 bg-white dark:bg-slate-900 border border-pink-200 dark:border-pink-500/30 shadow-md shadow-pink-500/5 hover:-translate-y-1 transition-transform">
               <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center mb-4 shadow-sm">
-                <i data-lucide="boxes" class="w-5 h-5"></i>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
               </div>
-              <p class="font-semibold text-slate-800 leading-relaxed">
+              <p class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
                 Reusable integration patterns and frameworks instead of one-off hacks.
               </p>
             </div>
 
-            <div class="rounded-3xl p-6 bg-white border border-emerald-200 shadow-md shadow-emerald-500/5 hover:-translate-y-1 transition-transform">
+            <div class="reveal rounded-3xl p-6 bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 shadow-md shadow-emerald-500/5 hover:-translate-y-1 transition-transform">
               <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center mb-4 shadow-sm">
-                <i data-lucide="file-text" class="w-5 h-5"></i>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
               </div>
-              <p class="font-semibold text-slate-800 leading-relaxed">
+              <p class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
                 Clear documentation and handover so your team isn't blind after go-live.
               </p>
             </div>
 
-            <div class="rounded-3xl p-6 bg-white border border-amber-200 shadow-md shadow-amber-500/5 hover:-translate-y-1 transition-transform">
+            <div class="reveal rounded-3xl p-6 bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-500/30 shadow-md shadow-amber-500/5 hover:-translate-y-1 transition-transform">
               <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center mb-4 shadow-sm">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
               </div>
-              <p class="font-semibold text-slate-800 leading-relaxed">
+              <p class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
                 Focus on stability, observability and long-term maintainability.
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-20 lg:py-28 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200/70 dark:border-slate-800 transition-colors duration-300">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center space-y-4 mb-12">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-400/30">
+            FAQ
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+            Straightforward technical answers on how we work, deliver, and support your integrations.
+          </p>
+        </div>
+
+        <div class="reveal space-y-4" id="faqAccordion">
+          <div class="faq-item rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-slate-800 shadow-sm overflow-hidden" data-open="true">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer hover:bg-indigo-50/40 dark:hover:bg-white/5 transition-colors">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">What engagement models do you offer?</span>
+              <svg class="faq-chevron w-5 h-5 text-indigo-500 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  We support fixed-scope integration builds, dedicated retainer capacity for ongoing enhancements, and short architecture advisory sprints for design reviews or troubleshooting.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-white dark:bg-slate-900 border border-purple-200/70 dark:border-slate-800 shadow-sm overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer hover:bg-purple-50/40 dark:hover:bg-white/5 transition-colors">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">How do post-go-live support and hypercare work?</span>
+              <svg class="faq-chevron w-5 h-5 text-purple-500 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Every launch includes structured hypercare to monitor live payloads, tune retry thresholds, and stabilize downstream edge cases. Optional ongoing SLA support is available afterward.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/70 dark:border-slate-800 shadow-sm overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer hover:bg-emerald-50/40 dark:hover:bg-white/5 transition-colors">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">What are typical implementation timelines?</span>
+              <svg class="faq-chevron w-5 h-5 text-emerald-500 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  A standard point-to-point API or batch integration typically takes 2–4 weeks from discovery through UAT. Multi-system enterprise landscapes with custom extensions generally span 6–12 weeks.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-white dark:bg-slate-900 border border-orange-200/70 dark:border-slate-800 shadow-sm overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer hover:bg-orange-50/40 dark:hover:bg-white/5 transition-colors">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">How do you handle monitoring and handover documentation?</span>
+              <svg class="faq-chevron w-5 h-5 text-orange-500 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  You receive architecture diagrams, field-mapping specifications, runbooks for error recovery/replay, and alert routing configs so your internal team has complete operational visibility from day one.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -661,11 +1047,11 @@
       <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-fuchsia-600/20 rounded-full blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl"></div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-          <!-- Left: Contact Details -->
-          <div class="lg:col-span-6 space-y-8">
+          <!-- Left: Contact Details with Copy-to-Clipboard Pills -->
+          <div class="reveal lg:col-span-6 space-y-7">
             <div class="space-y-4">
               <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">
                 Contact
@@ -679,29 +1065,41 @@
             </div>
 
             <div class="space-y-4">
-              <a href="mailto:support@auroresoft.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-indigo-400/50 transition-all group">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center shadow-lg shrink-0">
-                  <i data-lucide="mail" class="w-5 h-5 text-white"></i>
-                </div>
-                <div>
-                  <div class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Email</div>
-                  <div class="font-bold text-base sm:text-lg text-white group-hover:text-sky-300 transition-colors">support@auroresoft.com</div>
-                </div>
-              </a>
+              <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-indigo-400/50 transition-all">
+                <a href="mailto:support@auroresoft.com" class="flex items-center gap-4 min-w-0 group">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center shadow-lg shrink-0">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Email</div>
+                    <div class="font-bold text-base sm:text-lg text-white group-hover:text-sky-300 transition-colors truncate">support@auroresoft.com</div>
+                  </div>
+                </a>
+                <button type="button" data-copy="support@auroresoft.com" class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-500/20 hover:bg-indigo-500/40 text-indigo-200 border border-indigo-400/30 transition cursor-pointer" title="Copy email address">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span class="hidden sm:inline">Copy</span>
+                </button>
+              </div>
 
-              <a href="tel:+919014453144" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-400/50 transition-all group">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-lg shrink-0">
-                  <i data-lucide="phone" class="w-5 h-5 text-white"></i>
-                </div>
-                <div>
-                  <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Phone</div>
-                  <div class="font-bold text-base sm:text-lg text-white group-hover:text-emerald-300 transition-colors">+91 90144 53144</div>
-                </div>
-              </a>
+              <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-400/50 transition-all">
+                <a href="tel:+919014453144" class="flex items-center gap-4 min-w-0 group">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-lg shrink-0">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Phone</div>
+                    <div class="font-bold text-base sm:text-lg text-white group-hover:text-emerald-300 transition-colors truncate">+91 90144 53144</div>
+                  </div>
+                </a>
+                <button type="button" data-copy="+91 90144 53144" class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/30 transition cursor-pointer" title="Copy phone number">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span class="hidden sm:inline">Copy</span>
+                </button>
+              </div>
 
               <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
                 <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-pink-500 flex items-center justify-center shadow-lg shrink-0">
-                  <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+                  <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
                 <div>
                   <div class="text-xs font-semibold uppercase tracking-wider text-orange-300">Location</div>
@@ -712,42 +1110,123 @@
 
             <div>
               <a href="mailto:support@auroresoft.com" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-orange-500 via-pink-500 to-indigo-500 hover:from-orange-400 hover:via-pink-400 hover:to-indigo-400 shadow-xl shadow-pink-500/25 hover:-translate-y-0.5 transition-all">
-                <i data-lucide="send" class="w-5 h-5"></i>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                 <span>Email AuroreSoft</span>
               </a>
             </div>
           </div>
 
-          <!-- Right: Live World Clock Card -->
-          <div class="lg:col-span-6">
-            <div class="rounded-3xl p-[2px] bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-orange-400 shadow-2xl shadow-purple-500/20 hover:shadow-indigo-500/30 transition-shadow duration-300">
-              <div class="relative rounded-[22px] bg-slate-950/95 backdrop-blur-xl p-6 sm:p-8 space-y-6 overflow-hidden">
-                <div class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-indigo-600/25 blur-3xl"></div>
-                <div class="pointer-events-none absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-pink-600/20 blur-3xl"></div>
-
-                <div class="relative flex items-center justify-between gap-3 pb-5 border-b border-white/10">
-                  <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
-                      <i data-lucide="globe" class="w-5 h-5 text-white"></i>
+          <!-- Right: Glassmorphic Multi-color Inquiry Form (Web3Forms) -->
+          <div class="reveal lg:col-span-6">
+            <div class="rounded-3xl p-[2px] bg-gradient-to-br from-cyan-400 via-indigo-500 to-pink-500 shadow-2xl shadow-indigo-500/20">
+              <div class="rounded-[22px] bg-slate-950/92 backdrop-blur-xl p-6 sm:p-8">
+                <div id="inquiryFormContainer">
+                  <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center shadow-md">
+                      <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                     </div>
                     <div>
-                      <h3 class="font-display font-bold text-xl sm:text-2xl text-white leading-tight">World clock</h3>
-                      <p class="text-xs sm:text-sm text-indigo-200/75 mt-0.5">Select a timezone to view live local time.</p>
+                      <h3 class="font-display font-bold text-xl text-white">Send an Inquiry</h3>
+                      <p class="text-xs text-indigo-200/75">Tell us about your integration stack and timeline.</p>
                     </div>
                   </div>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-indigo-500/25 to-pink-500/25 text-cyan-200 border border-cyan-400/35 shadow-sm">
-                    <span class="relative flex h-2 w-2">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-                    </span>
-                    <span id="wcActiveAbbrText">IST</span>
-                  </span>
+
+                  <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" novalidate class="space-y-4">
+                    <input type="hidden" name="access_key" value="cc139306-b17d-4a1a-84e6-cc81bb68c390" />
+                    <input type="hidden" name="subject" value="New AuroreSoft Enquiry" />
+                    <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label for="inqName" class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1.5">Name *</label>
+                        <input id="inqName" name="name" type="text" required placeholder="Your name" class="w-full rounded-xl bg-white/5 border border-white/15 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 text-white placeholder-slate-400 text-sm px-4 py-3 outline-none transition" />
+                      </div>
+                      <div>
+                        <label for="inqEmail" class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1.5">Work Email *</label>
+                        <input id="inqEmail" name="email" type="email" required placeholder="you@company.com" class="w-full rounded-xl bg-white/5 border border-white/15 focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 text-white placeholder-slate-400 text-sm px-4 py-3 outline-none transition" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="inqStack" class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1.5">Integration Stack</label>
+                      <div class="relative">
+                        <select id="inqStack" name="stack" class="w-full appearance-none rounded-xl bg-white/5 border border-white/15 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30 text-white text-sm pl-4 pr-10 py-3 outline-none transition cursor-pointer">
+                          <option value="Boomi" class="bg-slate-900 text-white">Boomi</option>
+                          <option value="SAP CPI" class="bg-slate-900 text-white">SAP CPI</option>
+                          <option value="API Integrations" class="bg-slate-900 text-white">API Integrations</option>
+                          <option value="Custom Software" class="bg-slate-900 text-white">Custom Software</option>
+                          <option value="Not sure yet" class="bg-slate-900 text-white">Not sure yet</option>
+                        </select>
+                        <svg class="pointer-events-none w-4 h-4 text-indigo-300 absolute right-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="inqMessage" class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1.5">Message *</label>
+                      <textarea id="inqMessage" name="message" rows="4" required placeholder="Describe your source/target systems, volume, or challenge..." class="w-full rounded-xl bg-white/5 border border-white/15 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 text-white placeholder-slate-400 text-sm px-4 py-3 outline-none transition resize-none"></textarea>
+                    </div>
+
+                    <div id="inquiryError" class="hidden text-xs font-semibold text-rose-300 bg-rose-500/15 border border-rose-400/30 rounded-xl px-3.5 py-2.5 leading-relaxed"></div>
+
+                    <button id="inquirySubmitBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 disabled:opacity-60 disabled:cursor-not-allowed shadow-lg shadow-purple-500/25 hover:-translate-y-0.5 transition-all cursor-pointer">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                      <span id="inquirySubmitLabel">Send message</span>
+                    </button>
+
+                    <p class="text-[11px] text-center text-indigo-200/60">
+                      Deliveries route via Web3Forms to support@auroresoft.com with mailto fallback.
+                    </p>
+                  </form>
                 </div>
 
-                <!-- Glassmorphic Dropdown -->
+                <div id="inquirySuccess" class="hidden text-center py-8 space-y-4 animate-fade-in">
+                  <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 flex items-center justify-center shadow-xl shadow-emerald-500/30">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl text-white">Message received!</h3>
+                  <p class="text-sm text-indigo-100/80 max-w-sm mx-auto">
+                    Thank you, <span id="successSenderName" class="font-bold text-cyan-300">there</span>. We'll review your <span id="successStack" class="font-bold text-amber-300">integration</span> inquiry and reply with a practical, technical response.
+                  </p>
+                  <button id="inquiryResetBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Send another inquiry</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Row: Live World Clock Card -->
+        <div class="reveal max-w-3xl mx-auto">
+          <div class="rounded-3xl p-[2px] bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-orange-400 shadow-2xl shadow-purple-500/20 hover:shadow-indigo-500/30 transition-shadow duration-300">
+            <div class="relative rounded-[22px] bg-slate-950/95 backdrop-blur-xl p-6 sm:p-8 space-y-6 overflow-hidden">
+              <div class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-indigo-600/25 blur-3xl"></div>
+              <div class="pointer-events-none absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-pink-600/20 blur-3xl"></div>
+
+              <div class="relative flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white">World Clock</h3>
+                    <p class="text-xs text-indigo-200/75">Live global time across core delivery regions</p>
+                  </div>
+                </div>
+                <span id="wcActiveBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span id="wcActiveAbbrText">IST</span>
+                </span>
+              </div>
+
+              <div class="relative">
+                <label for="timezoneSelect" class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-2">
+                  Select timezone
+                </label>
                 <div class="relative">
-                  <label for="timezoneSelect" class="sr-only">Select Timezone</label>
-                  <select id="timezoneSelect" class="w-full appearance-none rounded-2xl bg-white/5 hover:bg-white/10 border border-indigo-400/30 text-white text-sm font-semibold pl-4 pr-10 py-3.5 focus:outline-none focus:ring-2 focus:ring-pink-400/70 focus:border-pink-400/70 transition cursor-pointer">
+                  <select id="timezoneSelect" class="w-full appearance-none rounded-2xl bg-white/10 border border-white/20 hover:border-indigo-400/60 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 text-white text-sm sm:text-base font-semibold pl-4 pr-11 py-3.5 outline-none transition cursor-pointer">
                     <option value="America/New_York" class="bg-slate-900 text-white">America/New_York (ET)</option>
                     <option value="Asia/Kolkata" selected class="bg-slate-900 text-white">Asia/Kolkata (IST)</option>
                     <option value="Europe/London" class="bg-slate-900 text-white">Europe/London (UK)</option>
@@ -757,300 +1236,680 @@
                     <option value="America/Los_Angeles" class="bg-slate-900 text-white">America/Los_Angeles (PT)</option>
                     <option value="Australia/Sydney" class="bg-slate-900 text-white">Australia/Sydney (AEST)</option>
                   </select>
-                  <i data-lucide="chevron-down" class="pointer-events-none w-4 h-4 text-cyan-300 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                  <svg class="pointer-events-none w-5 h-5 text-indigo-300 absolute right-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                 </div>
+              </div>
 
-                <!-- Live Digital Display -->
-                <div class="relative rounded-2xl bg-gradient-to-br from-indigo-500/15 via-slate-900/90 to-pink-500/10 border border-white/15 p-6 sm:p-7 text-center space-y-2 shadow-inner">
-                  <div id="wcCityLabel" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-white/10 text-amber-200 border border-white/10">Asia/Kolkata (IST)</div>
-                  <div id="wcTimeDisplay" class="font-display font-extrabold text-4xl sm:text-5xl tabular-nums tracking-tight bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent pt-1">--:--:--</div>
-                  <div id="wcDateDisplay" class="text-sm font-medium text-indigo-200/80">Loading...</div>
+              <div class="relative rounded-2xl p-[1.5px] bg-gradient-to-r from-cyan-400/60 via-indigo-400/60 to-pink-400/60">
+                <div class="rounded-[15px] bg-slate-900/95 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div class="space-y-1">
+                    <div id="wcCityLabel" class="text-sm font-bold bg-gradient-to-r from-cyan-300 via-indigo-200 to-pink-300 bg-clip-text text-transparent">Asia/Kolkata (IST)</div>
+                    <div id="wcDateDisplay" class="text-xs sm:text-sm text-slate-300">Loading date...</div>
+                  </div>
+                  <div id="wcTimeDisplay" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tabular-nums tracking-tight bg-gradient-to-r from-white via-cyan-200 to-amber-200 bg-clip-text text-transparent">
+                    --:--:--
+                  </div>
                 </div>
+              </div>
 
-                <!-- Quick Timezone Pills -->
-                <div class="relative grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  <button type="button" data-tz="America/New_York" class="tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer">ET</button>
-                  <button type="button" data-tz="Asia/Kolkata" class="tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer">IST</button>
-                  <button type="button" data-tz="Europe/London" class="tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer">UK</button>
-                  <button type="button" data-tz="Europe/Berlin" class="tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer">CET</button>
-                  <button type="button" data-tz="Asia/Dubai" class="tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer">GST</button>
-                  <button type="button" data-tz="Asia/Singapore" class="tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer">SGT</button>
-                  <button type="button" data-tz="America/Los_Angeles" class="tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer">PT</button>
-                  <button type="button" data-tz="Australia/Sydney" class="tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer">AEST</button>
-                </div>
+              <div class="relative grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-tz="America/New_York" class="tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer">ET · New York</button>
+                <button type="button" data-tz="Asia/Kolkata" class="tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer">IST · India</button>
+                <button type="button" data-tz="Europe/London" class="tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer">UK · London</button>
+                <button type="button" data-tz="Europe/Berlin" class="tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer">CET · Berlin</button>
+                <button type="button" data-tz="Asia/Dubai" class="tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer">GST · Dubai</button>
+                <button type="button" data-tz="Asia/Singapore" class="tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer">SGT · Singapore</button>
+                <button type="button" data-tz="America/Los_Angeles" class="tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer">PT · LA</button>
+                <button type="button" data-tz="Australia/Sydney" class="tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer">AEST · Sydney</button>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-slate-950 border-t border-white/10 text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="text-center md:text-left space-y-1">
-          <p class="text-sm font-semibold text-white">© 2026 AuroreSoft. All rights reserved.</p>
-          <p class="text-xs text-slate-500">All product names, logos, and brands are property of their respective owners.</p>
-        </div>
-
-        <nav class="flex items-center gap-6 text-sm font-semibold">
-          <a href="#services" class="hover:text-indigo-400 transition-colors">Services</a>
-          <span class="text-slate-700">|</span>
-          <a href="#solutions" class="hover:text-emerald-400 transition-colors">Solutions</a>
-          <span class="text-slate-700">|</span>
-          <a href="#contact" class="hover:text-orange-400 transition-colors">Contact</a>
-        </nav>
+  <footer class="bg-slate-950 text-slate-400 border-t border-indigo-500/20 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-indigo-500 via-pink-500 to-amber-400"></span>
+        <span>© <span id="footerYear">2026</span> AuroreSoft. All rights reserved.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="#services" class="hover:text-indigo-300 transition-colors">Services</a>
+        <a href="#solutions" class="hover:text-emerald-300 transition-colors">Solutions</a>
+        <a href="#patterns" class="hover:text-violet-300 transition-colors">Architecture</a>
+        <a href="#reliability" class="hover:text-rose-300 transition-colors">Reliability</a>
+        <a href="#about" class="hover:text-amber-300 transition-colors">About</a>
+        <a href="#contact" class="hover:text-orange-300 transition-colors">Contact</a>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <!-- ==================== VANILLA JAVASCRIPT ==================== -->
   <script>
-    // Initialize Lucide icons
-    lucide.createIcons();
+    (function () {
+      document.getElementById('footerYear').textContent = String(new Date().getFullYear());
 
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const menuOpenIcon = document.getElementById('menuOpenIcon');
-    const menuCloseIcon = document.getElementById('menuCloseIcon');
+      // ==================== TOAST HELPER ====================
+      const copyToast = document.getElementById('copyToast');
+      const copyToastText = document.getElementById('copyToastText');
+      let toastTimeout = null;
 
-    mobileMenuBtn.addEventListener('click', () => {
-      const isHidden = mobileMenu.classList.toggle('hidden');
-      menuOpenIcon.classList.toggle('hidden', !isHidden);
-      menuCloseIcon.classList.toggle('hidden', isHidden);
-    });
-
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        menuOpenIcon.classList.remove('hidden');
-        menuCloseIcon.classList.add('hidden');
-      });
-    });
-
-    // Live IST Clock (Hero)
-    const heroIstTime = document.getElementById('heroIstTime');
-    const heroIstDate = document.getElementById('heroIstDate');
-
-    function updateHeroIstClock() {
-      const now = new Date();
-      try {
-        heroIstTime.textContent = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        }).format(now);
-
-        heroIstDate.textContent = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-        }).format(now);
-      } catch (err) {
-        console.error('Error formatting IST clock:', err);
+      function showToast(msg) {
+        copyToastText.textContent = msg;
+        copyToast.classList.remove('opacity-0', 'translate-y-4');
+        copyToast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          copyToast.classList.add('opacity-0', 'translate-y-4');
+          copyToast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
       }
-    }
 
-    // Integration Patterns Tabs Data
-    const patternData = {
-      realtime: {
-        title: 'Real-time',
-        emoji: '🔁',
-        gradient: 'from-indigo-500 via-purple-500 to-sky-500',
-        activeTabClass: 'bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-lg shadow-indigo-500/30',
-        badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-        labelColor: 'text-indigo-700',
-        cardBg: 'bg-indigo-50/70 border-indigo-100',
-        items: [
-          { label: 'Typical use case', value: 'User-facing transactions requiring immediate consistency' },
-          { label: 'Tools used', value: 'Boomi · SAP CPI · REST / SOAP APIs' },
-          { label: 'Error strategy', value: 'Synchronous validation, retries for transient failures, fast alerts' },
-          { label: 'Why this works', value: 'Ensures immediate feedback and data accuracy for critical operations' },
-        ],
-      },
-      batch: {
-        title: 'Batch',
-        emoji: '⏱',
-        gradient: 'from-amber-400 via-orange-500 to-rose-500',
-        activeTabClass: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-orange-500/30',
-        badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
-        labelColor: 'text-orange-700',
-        cardBg: 'bg-amber-50/70 border-amber-100',
-        items: [
-          { label: 'Typical use case', value: 'High-volume payroll runs, nightly ERP syncs and bulk reporting' },
-          { label: 'Tools used', value: 'Boomi · SAP CPI · SFTP / Scheduled APIs' },
-          { label: 'Error strategy', value: 'Chunked processing, checkpointing and record-level dead letter queues' },
-          { label: 'Why this works', value: 'Maximizes throughput while isolating bad records without halting the job' },
-        ],
-      },
-      event: {
-        title: 'Event-driven',
-        emoji: '⚡',
-        gradient: 'from-emerald-400 via-teal-500 to-cyan-500',
-        activeTabClass: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30',
-        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-        labelColor: 'text-emerald-700',
-        cardBg: 'bg-emerald-50/70 border-emerald-100',
-        items: [
-          { label: 'Typical use case', value: 'Order status changes, HR lifecycle events and decoupled fan-out updates' },
-          { label: 'Tools used', value: 'Boomi Event Streams · SAP Event Mesh · Webhooks / Queues' },
-          { label: 'Error strategy', value: 'Durable message queues, exponential backoff retries and replay support' },
-          { label: 'Why this works', value: 'Keeps systems loosely coupled, resilient and scalable under traffic spikes' },
-        ],
-      },
-      hybrid: {
-        title: 'Hybrid',
-        emoji: '🧠',
-        gradient: 'from-fuchsia-500 via-violet-500 to-indigo-500',
-        activeTabClass: 'bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-lg shadow-violet-500/30',
-        badgeClass: 'bg-violet-100 text-violet-800 border-violet-200',
-        labelColor: 'text-violet-700',
-        cardBg: 'bg-violet-50/70 border-violet-100',
-        items: [
-          { label: 'Typical use case', value: 'Enterprise landscapes mixing real-time APIs with scheduled or queued syncs' },
-          { label: 'Tools used', value: 'Boomi · SAP CPI · REST APIs · Queues & SFTP' },
-          { label: 'Error strategy', value: 'Pattern-specific handling with unified observability and central alerting' },
-          { label: 'Why this works', value: 'Balances speed, cost and reliability across diverse legacy and SaaS apps' },
-        ],
-      },
-    };
+      // ==================== 1. DARK / LIGHT MODE + LOCATION AUTO-DETECTION ====================
+      const THEME_KEY = 'auroresoft-theme';
+      const MODE_KEY = 'auroresoft-theme-mode';
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeLocationBtn = document.getElementById('themeLocationBtn');
+      const themeSourceLabel = document.getElementById('themeSourceLabel');
 
-    const patternTabs = document.querySelectorAll('.pattern-tab');
-    const patternCardWrapper = document.getElementById('patternCardWrapper');
-    const patternContent = document.getElementById('patternContent');
+      function setThemeSourceLabel(source) {
+        window.__auroreThemeSource = source;
+        if (themeSourceLabel) themeSourceLabel.textContent = source;
+      }
 
-    function renderPattern(key) {
-      const data = patternData[key];
-      if (!data) return;
+      function applyTheme(theme, source) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        setThemeSourceLabel(source);
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+          localStorage.setItem(MODE_KEY, source === 'Manual' ? 'manual' : 'auto');
+        } catch (e) {}
+      }
+
+      function isDarkBySolarCoordinates(lat, lng, date = new Date()) {
+        const rad = Math.PI / 180;
+        const start = new Date(date.getFullYear(), 0, 0);
+        const dayOfYear = Math.floor((date - start) / 86400000);
+        const declination = 23.44 * Math.sin(rad * (360 / 365) * (dayOfYear - 81));
+        const hoursUtc = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
+        const solarTime = (hoursUtc + lng / 15 + 24) % 24;
+        const hourAngle = (solarTime - 12) * 15;
+        const sinAlt =
+          Math.sin(rad * lat) * Math.sin(rad * declination) +
+          Math.cos(rad * lat) * Math.cos(rad * declination) * Math.cos(rad * hourAngle);
+        return sinAlt < -0.1045;
+      }
+
+      function detectLocationTheme(interactiveToast) {
+        const fallbackDark =
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ||
+          new Date().getHours() >= 18 ||
+          new Date().getHours() < 6;
+
+        if (!navigator.geolocation) {
+          applyTheme(fallbackDark ? 'dark' : 'light', 'Auto');
+          if (interactiveToast) showToast('Using browser time/OS theme');
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const darkNow = isDarkBySolarCoordinates(pos.coords.latitude, pos.coords.longitude);
+            applyTheme(darkNow ? 'dark' : 'light', 'Location');
+            if (interactiveToast) {
+              showToast(`Location theme applied (${darkNow ? 'Dark' : 'Light'})`);
+            }
+          },
+          () => {
+            applyTheme(fallbackDark ? 'dark' : 'light', 'Auto');
+            if (interactiveToast) showToast('Location unavailable — using Auto theme');
+          },
+          { timeout: 6000, maximumAge: 3600000 }
+        );
+      }
+
+      setThemeSourceLabel(window.__auroreThemeSource || 'Auto');
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextIsDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextIsDark ? 'dark' : 'light', 'Manual');
+        showToast(`Manual ${nextIsDark ? 'Dark' : 'Light'} mode enabled`);
+      });
+
+      if (themeLocationBtn) {
+        themeLocationBtn.addEventListener('click', () => detectLocationTheme(true));
+      }
+
+      try {
+        if (localStorage.getItem(MODE_KEY) !== 'manual') {
+          detectLocationTheme(false);
+        }
+      } catch (e) {}
+
+      // ==================== 2. MOBILE MENU TOGGLE ====================
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOpenIcon = document.getElementById('menuOpenIcon');
+      const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        menuOpenIcon.classList.toggle('hidden', !isHidden);
+        menuCloseIcon.classList.toggle('hidden', isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuOpenIcon.classList.remove('hidden');
+          menuCloseIcon.classList.add('hidden');
+        });
+      });
+
+      // ==================== 3. STICKY ACTIVE NAV & SCROLL REVEAL ====================
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sectionIds = Array.from(navLinks).map((l) => l.dataset.section);
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                navLinks.forEach((link) => {
+                  link.classList.toggle('active', link.dataset.section === id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px' }
+        );
+        sectionIds.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec) sectionObserver.observe(sec);
+        });
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // ==================== 4. LIVE IST CLOCK (HERO) ====================
+      const heroIstTime = document.getElementById('heroIstTime');
+      const heroIstDate = document.getElementById('heroIstDate');
+
+      function updateHeroIstClock() {
+        const now = new Date();
+        try {
+          heroIstTime.textContent = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          }).format(now);
+
+          heroIstDate.textContent = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          }).format(now);
+        } catch (err) {
+          heroIstTime.textContent = now.toTimeString().slice(0, 8);
+        }
+      }
+
+      // ==================== 5. AUTO-CYCLING INTEGRATION PATTERNS ====================
+      const patternOrder = ['realtime', 'batch', 'event', 'hybrid'];
+      const patternData = {
+        realtime: {
+          title: 'Real-time',
+          emoji: '🔁',
+          gradient: 'from-indigo-500 via-purple-500 to-sky-500',
+          activeTabClass: 'bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-lg shadow-indigo-500/30',
+          labelColor: 'text-indigo-700 dark:text-indigo-300',
+          cardBg: 'bg-indigo-50/70 dark:bg-indigo-500/10 border-indigo-100 dark:border-indigo-400/20',
+          items: [
+            { label: 'Typical use case', value: 'User-facing transactions requiring immediate consistency' },
+            { label: 'Tools used', value: 'Boomi · SAP CPI · REST / SOAP APIs' },
+            { label: 'Error strategy', value: 'Synchronous validation, retries for transient failures, fast alerts' },
+            { label: 'Why this works', value: 'Ensures immediate feedback and data accuracy for critical operations' },
+          ],
+        },
+        batch: {
+          title: 'Batch',
+          emoji: '⏱',
+          gradient: 'from-amber-400 via-orange-500 to-rose-500',
+          activeTabClass: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-orange-500/30',
+          labelColor: 'text-orange-700 dark:text-orange-300',
+          cardBg: 'bg-amber-50/70 dark:bg-amber-500/10 border-amber-100 dark:border-amber-400/20',
+          items: [
+            { label: 'Typical use case', value: 'High-volume payroll runs, nightly ERP syncs and bulk reporting' },
+            { label: 'Tools used', value: 'Boomi · SAP CPI · SFTP / Scheduled APIs' },
+            { label: 'Error strategy', value: 'Chunked processing, checkpointing and record-level dead letter queues' },
+            { label: 'Why this works', value: 'Maximizes throughput while isolating bad records without halting the job' },
+          ],
+        },
+        event: {
+          title: 'Event-driven',
+          emoji: '⚡',
+          gradient: 'from-emerald-400 via-teal-500 to-cyan-500',
+          activeTabClass: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30',
+          labelColor: 'text-emerald-700 dark:text-emerald-300',
+          cardBg: 'bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-100 dark:border-emerald-400/20',
+          items: [
+            { label: 'Typical use case', value: 'Order status changes, HR lifecycle events and decoupled fan-out updates' },
+            { label: 'Tools used', value: 'Boomi Event Streams · SAP Event Mesh · Webhooks / Queues' },
+            { label: 'Error strategy', value: 'Durable message queues, exponential backoff retries and replay support' },
+            { label: 'Why this works', value: 'Keeps systems loosely coupled, resilient and scalable under traffic spikes' },
+          ],
+        },
+        hybrid: {
+          title: 'Hybrid',
+          emoji: '🧠',
+          gradient: 'from-fuchsia-500 via-violet-500 to-indigo-500',
+          activeTabClass: 'bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-lg shadow-violet-500/30',
+          labelColor: 'text-violet-700 dark:text-violet-300',
+          cardBg: 'bg-violet-50/70 dark:bg-violet-500/10 border-violet-100 dark:border-violet-400/20',
+          items: [
+            { label: 'Typical use case', value: 'Enterprise landscapes mixing real-time APIs with scheduled or queued syncs' },
+            { label: 'Tools used', value: 'Boomi · SAP CPI · REST APIs · Queues & SFTP' },
+            { label: 'Error strategy', value: 'Pattern-specific handling with unified observability and central alerting' },
+            { label: 'Why this works', value: 'Balances speed, cost and reliability across diverse legacy and SaaS apps' },
+          ],
+        },
+      };
+
+      const patternTabs = document.querySelectorAll('.pattern-tab');
+      const patternCardWrapper = document.getElementById('patternCardWrapper');
+      const patternContent = document.getElementById('patternContent');
+      const patternAutoToggle = document.getElementById('patternAutoToggle');
+      const patternAutoLabel = document.getElementById('patternAutoLabel');
+      const patternAutoIcon = document.getElementById('patternAutoIcon');
+      const patternsZone = document.getElementById('patternsInteractiveZone');
+
+      let currentPatternIdx = 0;
+      let patternAutoEnabled = true;
+      let patternHoverPaused = false;
+      let patternTimer = null;
+
+      function updateAutoToggleUI() {
+        patternAutoLabel.textContent = patternAutoEnabled ? 'Auto' : 'Paused';
+        patternAutoIcon.innerHTML = patternAutoEnabled
+          ? '<rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/>'
+          : '<polygon points="6 3 20 12 6 21 6 3"/>';
+        const activeBar = document.querySelector('.pattern-progress-bar');
+        if (activeBar) {
+          activeBar.classList.toggle('pattern-progress-paused', !patternAutoEnabled || patternHoverPaused);
+        }
+      }
+
+      function scheduleNextPattern() {
+        clearInterval(patternTimer);
+        if (!patternAutoEnabled || patternHoverPaused) return;
+        patternTimer = setInterval(() => {
+          currentPatternIdx = (currentPatternIdx + 1) % patternOrder.length;
+          renderPattern(patternOrder[currentPatternIdx]);
+        }, 5000);
+      }
+
+      function renderPattern(key) {
+        const data = patternData[key];
+        if (!data) return;
+        currentPatternIdx = patternOrder.indexOf(key);
+
+        patternTabs.forEach((btn) => {
+          const isActive = btn.dataset.pattern === key;
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.className = `pattern-tab relative overflow-hidden inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer ${
+            isActive
+              ? data.activeTabClass
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
+          }`;
+          const oldBar = btn.querySelector('.pattern-progress-bar');
+          if (oldBar) oldBar.remove();
+          if (isActive && patternAutoEnabled) {
+            const bar = document.createElement('span');
+            bar.className = 'pattern-progress-bar absolute bottom-0 left-0 h-1 bg-white/75 rounded-full';
+            if (patternHoverPaused) bar.classList.add('pattern-progress-paused');
+            btn.appendChild(bar);
+          }
+        });
+
+        patternCardWrapper.className = `rounded-3xl p-[2px] bg-gradient-to-br ${data.gradient} shadow-2xl shadow-indigo-500/15 transition-all duration-300`;
+        patternContent.classList.remove('animate-fade-in');
+        void patternContent.offsetWidth;
+        patternContent.classList.add('animate-fade-in');
+
+        patternContent.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200/80 dark:border-slate-700">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">${data.emoji}</span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">${data.title}</h3>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            ${data.items
+              .map(
+                (item) => `
+              <div class="rounded-2xl p-5 border ${data.cardBg}">
+                <div class="text-xs font-extrabold uppercase tracking-wider ${data.labelColor} mb-1.5">${item.label}</div>
+                <div class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${item.value}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+      }
 
       patternTabs.forEach((btn) => {
-        const isActive = btn.dataset.pattern === key;
-        btn.setAttribute('aria-selected', String(isActive));
-        btn.className = `pattern-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer ${
-          isActive
-            ? data.activeTabClass
-            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
-        }`;
+        btn.addEventListener('click', () => {
+          renderPattern(btn.dataset.pattern);
+          scheduleNextPattern();
+        });
       });
 
-      patternCardWrapper.className = `rounded-3xl p-[2px] bg-gradient-to-br ${data.gradient} shadow-2xl shadow-indigo-500/15 transition-all duration-300`;
+      patternAutoToggle.addEventListener('click', () => {
+        patternAutoEnabled = !patternAutoEnabled;
+        updateAutoToggleUI();
+        renderPattern(patternOrder[currentPatternIdx]);
+        scheduleNextPattern();
+      });
 
-      patternContent.classList.remove('animate-fade-in');
-      void patternContent.offsetWidth;
-      patternContent.classList.add('animate-fade-in');
+      patternsZone.addEventListener('mouseenter', () => {
+        patternHoverPaused = true;
+        clearInterval(patternTimer);
+        const activeBar = document.querySelector('.pattern-progress-bar');
+        if (activeBar) activeBar.classList.add('pattern-progress-paused');
+      });
 
-      patternContent.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200/80">
-          <div class="flex items-center gap-3">
-            <span class="text-3xl">${data.emoji}</span>
-            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">${data.title}</h3>
+      patternsZone.addEventListener('mouseleave', () => {
+        patternHoverPaused = false;
+        const activeBar = document.querySelector('.pattern-progress-bar');
+        if (activeBar && patternAutoEnabled) activeBar.classList.remove('pattern-progress-paused');
+        scheduleNextPattern();
+      });
+
+      // ==================== 6. INTERACTIVE RELIABILITY STEPPER ====================
+      const reliabilityDetails = [
+        {
+          title: 'Stage 1 — Failure detected',
+          badge: 'Detection Signals',
+          border: 'from-rose-500 to-red-500',
+          accent: 'text-rose-300',
+          summary: 'Every inbound and outbound connector wraps calls with structured exception listeners, schema validation, and explicit timeout budgets.',
+          code: 'HTTP 503 / Timeout (15s) → Captured correlationId, payload hash & target endpoint',
+        },
+        {
+          title: 'Stage 2 — Retry policy',
+          badge: 'Exponential Backoff',
+          border: 'from-amber-400 to-orange-500',
+          accent: 'text-amber-300',
+          summary: 'Transient issues (rate limits, brief network drops) retry automatically using jittered exponential backoff without duplicating records.',
+          code: 'Attempt 1: +2s  →  Attempt 2: +6s  →  Attempt 3: +18s (idempotency key preserved)',
+        },
+        {
+          title: 'Stage 3 — Dead letter queue',
+          badge: 'Safe Isolation',
+          border: 'from-violet-500 to-purple-500',
+          accent: 'text-violet-300',
+          summary: 'Unrecoverable payloads (invalid data, missing master records) are quarantined safely in a DLQ so healthy messages keep flowing.',
+          code: 'Queue: dlq.erp.orders → Stored raw payload + error stack + timestamp for inspection',
+        },
+        {
+          title: 'Stage 4 — Alert & recovery',
+          badge: 'Controlled Replay',
+          border: 'from-emerald-400 to-teal-500',
+          accent: 'text-emerald-300',
+          summary: 'Actionable alerts notify the team with exact root-cause context. Once fixed, quarantined messages are replayed cleanly in sequence.',
+          code: 'Alert sent (Email/Slack) → Root cause resolved → Replay batch by correlationId ✓',
+        },
+      ];
+
+      const reliabilitySteps = document.querySelectorAll('.reliability-step');
+      const reliabilityWrapper = document.getElementById('reliabilityDetailWrapper');
+      const reliabilityContent = document.getElementById('reliabilityDetailContent');
+
+      const stepActiveClasses = [
+        'border-2 border-rose-400 ring-2 ring-rose-400/30',
+        'border-2 border-amber-400 ring-2 ring-amber-400/30',
+        'border-2 border-violet-400 ring-2 ring-violet-400/30',
+        'border-2 border-emerald-400 ring-2 ring-emerald-400/30',
+      ];
+
+      function renderReliabilityStep(idx) {
+        const d = reliabilityDetails[idx];
+        reliabilitySteps.forEach((btn, i) => {
+          btn.classList.remove(
+            'border-2', 'border-rose-400', 'border-amber-400', 'border-violet-400', 'border-emerald-400',
+            'ring-2', 'ring-rose-400/30', 'ring-amber-400/30', 'ring-violet-400/30', 'ring-emerald-400/30'
+          );
+          if (i === idx) btn.classList.add(...stepActiveClasses[i].split(' '));
+        });
+
+        reliabilityWrapper.className = `reveal is-visible mt-8 rounded-3xl p-[2px] bg-gradient-to-r ${d.border} shadow-2xl`;
+        reliabilityContent.classList.remove('animate-fade-in');
+        void reliabilityContent.offsetWidth;
+        reliabilityContent.classList.add('animate-fade-in');
+
+        reliabilityContent.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">${d.title}</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/10 ${d.accent} border border-white/15">${d.badge}</span>
           </div>
-          <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider border ${data.badgeClass}">
-            Selected Pattern
-          </span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          ${data.items
-            .map(
-              (item) => `
-            <div class="rounded-2xl p-5 border ${data.cardBg}">
-              <div class="text-xs font-extrabold uppercase tracking-wider ${data.labelColor} mb-1.5">${item.label}</div>
-              <div class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">${item.value}</div>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-      `;
-    }
-
-    patternTabs.forEach((btn) => {
-      btn.addEventListener('click', () => renderPattern(btn.dataset.pattern));
-    });
-
-    // World Clock Widget (Contact)
-    const timezoneLabels = {
-      'America/New_York': { label: 'America/New_York (ET)', abbr: 'ET' },
-      'Asia/Kolkata': { label: 'Asia/Kolkata (IST)', abbr: 'IST' },
-      'Europe/London': { label: 'Europe/London (UK)', abbr: 'UK' },
-      'Europe/Berlin': { label: 'Europe/Berlin (CET)', abbr: 'CET' },
-      'Asia/Dubai': { label: 'Asia/Dubai (GST)', abbr: 'GST' },
-      'Asia/Singapore': { label: 'Asia/Singapore (SGT)', abbr: 'SGT' },
-      'America/Los_Angeles': { label: 'America/Los_Angeles (PT)', abbr: 'PT' },
-      'Australia/Sydney': { label: 'Australia/Sydney (AEST)', abbr: 'AEST' },
-    };
-
-    const timezoneSelect = document.getElementById('timezoneSelect');
-    const wcActiveAbbr = document.getElementById('wcActiveAbbrText');
-    const wcCityLabel = document.getElementById('wcCityLabel');
-    const wcTimeDisplay = document.getElementById('wcTimeDisplay');
-    const wcDateDisplay = document.getElementById('wcDateDisplay');
-    const tzButtons = document.querySelectorAll('.tz-btn');
-
-    let selectedTz = 'Asia/Kolkata';
-
-    function updateWorldClock() {
-      const now = new Date();
-      const info = timezoneLabels[selectedTz] || timezoneLabels['Asia/Kolkata'];
-      try {
-        wcActiveAbbr.textContent = info.abbr;
-        wcCityLabel.textContent = info.label;
-        wcTimeDisplay.textContent = new Intl.DateTimeFormat('en-US', {
-          timeZone: selectedTz,
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        }).format(now);
-        wcDateDisplay.textContent = new Intl.DateTimeFormat('en-US', {
-          timeZone: selectedTz,
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-        }).format(now);
-      } catch (err) {
-        console.error('Error formatting world clock:', err);
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">${d.summary}</p>
+          <div class="rounded-2xl bg-slate-950/90 border border-white/10 px-4 py-3 font-mono text-xs sm:text-sm ${d.accent} overflow-x-auto">
+            ${d.code}
+          </div>
+        `;
       }
 
-      tzButtons.forEach((btn) => {
-        const isActive = btn.dataset.tz === selectedTz;
-        btn.className = isActive
-          ? 'tz-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border transition-all duration-200 cursor-pointer bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white border-white/30 shadow-lg shadow-purple-500/30 scale-[1.02]'
-          : 'tz-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer bg-white/5 text-slate-300 border-white/10 hover:bg-white/15 hover:text-white hover:border-indigo-400/50';
+      reliabilitySteps.forEach((btn) => {
+        btn.addEventListener('click', () => renderReliabilityStep(Number(btn.dataset.step)));
       });
-    }
 
-    timezoneSelect.addEventListener('change', (e) => {
-      selectedTz = e.target.value;
-      updateWorldClock();
-    });
+      // ==================== 7. FAQ ACCORDION ====================
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          faqItems.forEach((other) => other.setAttribute('data-open', 'false'));
+          item.setAttribute('data-open', String(!isOpen));
+        });
+      });
 
-    tzButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedTz = btn.dataset.tz;
-        timezoneSelect.value = selectedTz;
+      // ==================== 8. COPY TO CLIPBOARD ====================
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.dataset.copy;
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'absolute';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            showToast(`Copied: ${text}`);
+          } catch (e) {
+            showToast('Copy failed — please copy manually');
+          }
+          document.body.removeChild(temp);
+        });
+      });
+
+      // ==================== 9. CONTACT INQUIRY FORM (WEB3FORMS + MAILTO FALLBACK) ====================
+      const inquiryForm = document.getElementById('inquiryForm');
+      const inquiryFormContainer = document.getElementById('inquiryFormContainer');
+      const inquirySuccess = document.getElementById('inquirySuccess');
+      const inquiryError = document.getElementById('inquiryError');
+      const inquiryResetBtn = document.getElementById('inquiryResetBtn');
+      const inquirySubmitBtn = document.getElementById('inquirySubmitBtn');
+      const inquirySubmitLabel = document.getElementById('inquirySubmitLabel');
+      const successSenderName = document.getElementById('successSenderName');
+      const successStack = document.getElementById('successStack');
+
+      inquiryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inqName').value.trim();
+        const email = document.getElementById('inqEmail').value.trim();
+        const stack = document.getElementById('inqStack').value;
+        const message = document.getElementById('inqMessage').value.trim();
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!name || !email || !message) {
+          inquiryError.textContent = 'Please fill in your name, work email, and message.';
+          inquiryError.classList.remove('hidden');
+          return;
+        }
+        if (!emailValid) {
+          inquiryError.textContent = 'Please enter a valid work email address.';
+          inquiryError.classList.remove('hidden');
+          return;
+        }
+
+        inquiryError.classList.add('hidden');
+        inquirySubmitBtn.disabled = true;
+        inquirySubmitLabel.textContent = 'Sending...';
+
+        const mailtoSubject = encodeURIComponent(`New AuroreSoft Enquiry — ${stack}`);
+        const mailtoBody = encodeURIComponent(
+          `Name: ${name}\nWork Email: ${email}\nIntegration Stack: ${stack}\n\n${message}`
+        );
+        const mailtoHref = `mailto:support@auroresoft.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+        try {
+          const response = await fetch(inquiryForm.action || 'https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(inquiryForm),
+          });
+          const result = await response.json().catch(() => ({}));
+
+          if (response.ok && result.success) {
+            successSenderName.textContent = name;
+            successStack.textContent = stack;
+            inquiryFormContainer.classList.add('hidden');
+            inquirySuccess.classList.remove('hidden');
+            showToast('Enquiry sent to support@auroresoft.com');
+          } else {
+            throw new Error(result.message || 'Submission failed');
+          }
+        } catch (err) {
+          inquiryError.innerHTML = `Could not submit via Web3Forms right now. <a href="${mailtoHref}" class="underline font-bold text-white hover:text-amber-200">Send via mailto:support@auroresoft.com</a> instead.`;
+          inquiryError.classList.remove('hidden');
+          showToast('Using mailto fallback option');
+        } finally {
+          inquirySubmitBtn.disabled = false;
+          inquirySubmitLabel.textContent = 'Send message';
+        }
+      });
+
+      inquiryResetBtn.addEventListener('click', () => {
+        inquiryForm.reset();
+        inquiryError.classList.add('hidden');
+        inquirySuccess.classList.add('hidden');
+        inquiryFormContainer.classList.remove('hidden');
+      });
+
+      // ==================== 10. WORLD CLOCK WIDGET (CONTACT) ====================
+      const timezoneLabels = {
+        'America/New_York': { label: 'America/New_York (ET)', abbr: 'ET' },
+        'Asia/Kolkata': { label: 'Asia/Kolkata (IST)', abbr: 'IST' },
+        'Europe/London': { label: 'Europe/London (UK)', abbr: 'UK' },
+        'Europe/Berlin': { label: 'Europe/Berlin (CET)', abbr: 'CET' },
+        'Asia/Dubai': { label: 'Asia/Dubai (GST)', abbr: 'GST' },
+        'Asia/Singapore': { label: 'Asia/Singapore (SGT)', abbr: 'SGT' },
+        'America/Los_Angeles': { label: 'America/Los_Angeles (PT)', abbr: 'PT' },
+        'Australia/Sydney': { label: 'Australia/Sydney (AEST)', abbr: 'AEST' },
+      };
+
+      const timezoneSelect = document.getElementById('timezoneSelect');
+      const wcActiveAbbr = document.getElementById('wcActiveAbbrText');
+      const wcCityLabel = document.getElementById('wcCityLabel');
+      const wcTimeDisplay = document.getElementById('wcTimeDisplay');
+      const wcDateDisplay = document.getElementById('wcDateDisplay');
+      const tzButtons = document.querySelectorAll('.tz-btn');
+
+      let selectedTz = 'Asia/Kolkata';
+
+      function updateWorldClock() {
+        const now = new Date();
+        const info = timezoneLabels[selectedTz] || timezoneLabels['Asia/Kolkata'];
+        try {
+          wcActiveAbbr.textContent = info.abbr;
+          wcCityLabel.textContent = info.label;
+          wcTimeDisplay.textContent = new Intl.DateTimeFormat('en-US', {
+            timeZone: selectedTz,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          }).format(now);
+          wcDateDisplay.textContent = new Intl.DateTimeFormat('en-US', {
+            timeZone: selectedTz,
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          }).format(now);
+        } catch (err) {
+          wcTimeDisplay.textContent = now.toTimeString().slice(0, 8);
+        }
+
+        tzButtons.forEach((btn) => {
+          const isActive = btn.dataset.tz === selectedTz;
+          btn.className = isActive
+            ? 'tz-btn px-2 py-2.5 rounded-xl text-xs font-extrabold border transition-all duration-200 cursor-pointer bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white border-white/30 shadow-lg shadow-purple-500/30 scale-[1.02]'
+            : 'tz-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer bg-white/5 text-slate-300 border-white/10 hover:bg-white/15 hover:text-white hover:border-indigo-400/50';
+        });
+      }
+
+      timezoneSelect.addEventListener('change', (e) => {
+        selectedTz = e.target.value;
         updateWorldClock();
       });
-    });
 
-    // Initialize on load
-    renderPattern('realtime');
-    updateHeroIstClock();
-    updateWorldClock();
+      tzButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTz = btn.dataset.tz;
+          timezoneSelect.value = selectedTz;
+          updateWorldClock();
+        });
+      });
 
-    setInterval(() => {
+      // ==================== INITIALIZE ALL ====================
+      renderPattern('realtime');
+      scheduleNextPattern();
+      renderReliabilityStep(0);
       updateHeroIstClock();
       updateWorldClock();
-    }, 1000);
+
+      setInterval(() => {
+        updateHeroIstClock();
+        updateWorldClock();
+      }, 1000);
+    })();
   </script>
 </body>
 </html>
