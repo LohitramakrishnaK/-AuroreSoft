@@ -303,17 +303,6 @@
 
         <!-- Theme Toggle + CTA + Mobile Menu Toggle -->
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <!-- Location / Auto Theme Detector -->
-          <button
-            id="themeLocationBtn"
-            type="button"
-            title="Detected location name (click to re-run detection)"
-            class="hidden sm:inline-flex items-center gap-1.5 w-auto min-w-0 shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5 text-indigo-500 dark:text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span id="themeSourceLabel" class="whitespace-nowrap">Auto</span>
-          </button>
-
           <!-- Dark / Light Mode Toggle -->
           <button
             id="themeToggleBtn"
@@ -1324,8 +1313,6 @@
       const LOC_KEY = 'auroresoft-location-code';
 
       const themeToggleBtn = document.getElementById('themeToggleBtn');
-      const themeLocationBtn = document.getElementById('themeLocationBtn');
-      const themeSourceLabel = document.getElementById('themeSourceLabel');
 
       const CITY_CODE_MAP = {
         hyderabad: 'Hydera',
@@ -1486,10 +1473,6 @@
         const normalized = normalizeLocationName(value || '');
         const resolved = normalized || currentLocationCode || getSyncFallbackCode();
         currentLocationCode = resolved;
-        if (themeSourceLabel) themeSourceLabel.textContent = resolved;
-        if (themeLocationBtn) {
-          themeLocationBtn.title = `Location: ${resolved} (${currentThemeMode} theme) — click to re-run detection`;
-        }
         return resolved;
       }
 
@@ -1694,14 +1677,6 @@
           const nextIsDark = !document.documentElement.classList.contains('dark');
           applyThemeState(nextIsDark ? 'dark' : 'light', 'Manual', currentLocationCode);
           showToast(`Manual ${nextIsDark ? 'Dark' : 'Light'} mode enabled`);
-        });
-      }
-
-      if (themeLocationBtn) {
-        themeLocationBtn.addEventListener('click', () => {
-          safeStorageRemove(MODE_KEY);
-          currentThemeMode = 'Auto';
-          detectLocationTheme(true);
         });
       }
 
