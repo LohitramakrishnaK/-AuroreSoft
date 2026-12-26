@@ -1180,53 +1180,126 @@
       // ==================== 1. DARK / LIGHT MODE + AUTOMATIC LOCATION DETECTION ====================
       const THEME_KEY = 'auroresoft-theme';
       const MODE_KEY = 'auroresoft-theme-mode';
-      const LOC_KEY = 'auroresoft-location-label';
+      const LOC_KEY = 'auroresoft-location-code';
       const themeToggleBtn = document.getElementById('themeToggleBtn');
       const themeLocationBtn = document.getElementById('themeLocationBtn');
       const themeSourceLabel = document.getElementById('themeSourceLabel');
 
-      let currentLocationLabel = '';
+      let currentLocationCode = '';
       try {
-        currentLocationLabel = localStorage.getItem(LOC_KEY) || '';
+        currentLocationCode = localStorage.getItem(LOC_KEY) || '';
       } catch (e) {}
 
-      function updateLocationButtonUI(label, mode) {
-        const displayLabel = label || (mode === 'Manual' ? 'Manual' : 'Auto');
+      const CITY_CODE_MAP = {
+        hyderabad: 'HYD',
+        guntur: 'GNT',
+        bengaluru: 'BLR',
+        bangalore: 'BLR',
+        mumbai: 'BOM',
+        delhi: 'DEL',
+        'new delhi': 'DEL',
+        chennai: 'MAA',
+        kolkata: 'CCU',
+        pune: 'PNQ',
+        'new york': 'NYC',
+        'san francisco': 'SFO',
+        'los angeles': 'LAX',
+        london: 'UK',
+        berlin: 'DE',
+        singapore: 'SG',
+        dubai: 'DXB',
+        sydney: 'SYD',
+      };
+
+      const COUNTRY_CODE_MAP = {
+        IN: 'IND',
+        IND: 'IND',
+        US: 'US',
+        USA: 'US',
+        GB: 'UK',
+        UK: 'UK',
+        DE: 'DE',
+        SG: 'SG',
+        AE: 'UAE',
+        AU: 'AU',
+        CA: 'CA',
+        JP: 'JP',
+      };
+
+      const TIMEZONE_CODE_MAP = {
+        'Asia/Kolkata': 'IND',
+        'America/New_York': 'US',
+        'America/Los_Angeles': 'US',
+        'Europe/London': 'UK',
+        'Europe/Berlin': 'DE',
+        'Asia/Singapore': 'SG',
+        'Asia/Dubai': 'UAE',
+        'Australia/Sydney': 'AU',
+      };
+
+      function toCompactLocationCode(rawCity, rawCountryCode, timezone) {
+        const cityNorm = (rawCity || '').trim().toLowerCase();
+        if (cityNorm && CITY_CODE_MAP[cityNorm]) {
+          return CITY_CODE_MAP[cityNorm];
+        }
+        for (const [key, code] of Object.entries(CITY_CODE_MAP)) {
+          if (cityNorm.includes(key)) return code;
+        }
+
+        const countryUpper = (rawCountryCode || '').trim().toUpperCase();
+        if (countryUpper && COUNTRY_CODE_MAP[countryUpper]) {
+          return COUNTRY_CODE_MAP[countryUpper];
+        }
+        if (/^[A-Z]{2,3}$/.test(countryUpper)) {
+          return countryUpper;
+        }
+
+        const tz = timezone || (() => {
+          try {
+            return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          } catch (e) {
+            return '';
+          }
+        })();
+        if (tz && TIMEZONE_CODE_MAP[tz]) {
+          return TIMEZONE_CODE_MAP[tz];
+        }
+
+        const tzTail = (tz.split('/').pop() || '').replace(/[^a-zA-Z]/g, '').toUpperCase();
+        return tzTail.slice(0, 3) || 'AUTO';
+      }
+
+      function updateLocationButtonUI(code, mode) {
+        const displayCode = code || (mode === 'Manual' ? 'MAN' : 'AUTO');
         window.__auroreThemeSource = mode;
         if (themeSourceLabel) {
-          themeSourceLabel.textContent = displayLabel;
+          themeSourceLabel.textContent = displayCode;
         }
         if (themeLocationBtn) {
-          themeLocationBtn.title = label
-            ? `Detected location: ${label} (${mode} theme) — click to refresh location`
+          themeLocationBtn.title = code
+            ? `Location code: ${code} (${mode} theme) — click to refresh location`
             : `Theme mode: ${mode} — click to auto-detect location`;
         }
       }
 
-      function applyTheme(theme, source, locationLabel) {
+      function applyTheme(theme, source, locationCode) {
         const isDark = theme === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
-        if (typeof locationLabel === 'string' && locationLabel.trim()) {
-          currentLocationLabel = locationLabel.trim();
+        if (typeof locationCode === 'string' && locationCode.trim()) {
+          currentLocationCode = locationCode.trim().toUpperCase();
           try {
-            localStorage.setItem(LOC_KEY, currentLocationLabel);
+            localStorage.setItem(LOC_KEY, currentLocationCode);
           } catch (e) {}
         }
-        updateLocationButtonUI(currentLocationLabel, source);
+        updateLocationButtonUI(currentLocationCode, source);
         try {
           localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
           localStorage.setItem(MODE_KEY, source === 'Manual' ? 'manual' : 'auto');
         } catch (e) {}
       }
 
-      function getTimezoneCityFallback() {
-        try {
-          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-          const part = tz.split('/').pop() || '';
-          return part.replace(/_/g, ' ');
-        } catch (e) {
-          return 'Auto';
-        }
+      function getTimezoneFallbackCode() {
+        return toCompactLocationCode('', '', '');
       }
 
       function isDarkBySolarCoordinates(lat, lng, date = new Date()) {
@@ -1253,7 +1326,9 @@
           if (res.ok) {
             const data = await res.json();
             const city = data.city || data.locality || data.principalSubdivision || '';
-            if (city) return city;
+            const countryCode = data.countryCode || '';
+            const code = toCompactLocationCode(city, countryCode, '');
+            if (code) return code;
           }
         } catch (e) {}
 
@@ -1270,11 +1345,13 @@
             const data = await res.json();
             const addr = data.address || {};
             const city = addr.city || addr.town || addr.village || addr.county || addr.state || '';
-            if (city) return city;
+            const countryCode = addr.country_code || '';
+            const code = toCompactLocationCode(city, countryCode, '');
+            if (code) return code;
           }
         } catch (e) {}
 
-        return getTimezoneCityFallback();
+        return getTimezoneFallbackCode();
       }
 
       async function detectIpLocationFallback() {
@@ -1285,7 +1362,7 @@
             const d = await res.json();
             if (!d || d.success === false) return null;
             return {
-              city: d.city || d.region || '',
+              code: toCompactLocationCode(d.city || d.region || '', d.country_code || '', d.timezone?.id || ''),
               lat: typeof d.latitude === 'number' ? d.latitude : null,
               lng: typeof d.longitude === 'number' ? d.longitude : null,
             };
@@ -1295,7 +1372,7 @@
             if (!res.ok) return null;
             const d = await res.json();
             return {
-              city: d.city || d.region || '',
+              code: toCompactLocationCode(d.city || d.region || '', d.country_code || '', d.timezone || ''),
               lat: typeof d.latitude === 'number' ? d.latitude : null,
               lng: typeof d.longitude === 'number' ? d.longitude : null,
             };
@@ -1305,7 +1382,7 @@
         for (const fn of endpoints) {
           try {
             const info = await fn();
-            if (info && (info.city || (info.lat !== null && info.lng !== null))) {
+            if (info && (info.code || (info.lat !== null && info.lng !== null))) {
               return info;
             }
           } catch (e) {}
@@ -1320,8 +1397,8 @@
       }
 
       async function detectLocationTheme(interactiveToast, forceAuto) {
-        if (themeSourceLabel && !currentLocationLabel) {
-          themeSourceLabel.textContent = 'Detecting...';
+        if (themeSourceLabel && !currentLocationCode) {
+          themeSourceLabel.textContent = '...';
         }
 
         const finishWithFallback = async (toastMsg) => {
@@ -1331,16 +1408,16 @@
               ipInfo.lat !== null && ipInfo.lng !== null
                 ? isDarkBySolarCoordinates(ipInfo.lat, ipInfo.lng)
                 : getTimeOsFallbackDark();
-            const label = ipInfo.city || getTimezoneCityFallback();
-            applyTheme(darkNow ? 'dark' : 'light', 'Location', label);
-            if (interactiveToast) showToast(toastMsg || `${label} (${darkNow ? 'Dark' : 'Light'})`);
+            const code = ipInfo.code || getTimezoneFallbackCode();
+            applyTheme(darkNow ? 'dark' : 'light', 'Location', code);
+            if (interactiveToast) showToast(toastMsg || `${code} (${darkNow ? 'Dark' : 'Light'})`);
             return;
           }
 
           const darkNow = getTimeOsFallbackDark();
-          const label = getTimezoneCityFallback();
-          applyTheme(darkNow ? 'dark' : 'light', 'Auto', label);
-          if (interactiveToast) showToast(toastMsg || `Using ${label} time/OS theme`);
+          const code = getTimezoneFallbackCode();
+          applyTheme(darkNow ? 'dark' : 'light', 'Auto', code);
+          if (interactiveToast) showToast(toastMsg || `${code} (${darkNow ? 'Dark' : 'Light'})`);
         };
 
         if (!navigator.geolocation) {
@@ -1352,10 +1429,10 @@
           async (pos) => {
             const { latitude, longitude } = pos.coords;
             const darkNow = isDarkBySolarCoordinates(latitude, longitude);
-            const city = await reverseGeocode(latitude, longitude);
-            applyTheme(darkNow ? 'dark' : 'light', 'Location', city);
+            const code = await reverseGeocode(latitude, longitude);
+            applyTheme(darkNow ? 'dark' : 'light', 'Location', code);
             if (interactiveToast || forceAuto) {
-              showToast(`Location: ${city} (${darkNow ? 'Dark' : 'Light'})`);
+              showToast(`Location: ${code} (${darkNow ? 'Dark' : 'Light'})`);
             }
           },
           async () => {
@@ -1370,11 +1447,11 @@
         savedMode = localStorage.getItem(MODE_KEY) || '';
       } catch (e) {}
 
-      updateLocationButtonUI(currentLocationLabel, savedMode === 'manual' ? 'Manual' : 'Auto');
+      updateLocationButtonUI(currentLocationCode, savedMode === 'manual' ? 'Manual' : 'Auto');
 
       themeToggleBtn.addEventListener('click', () => {
         const nextIsDark = !document.documentElement.classList.contains('dark');
-        applyTheme(nextIsDark ? 'dark' : 'light', 'Manual', currentLocationLabel || undefined);
+        applyTheme(nextIsDark ? 'dark' : 'light', 'Manual', currentLocationCode || undefined);
         showToast(`Manual ${nextIsDark ? 'Dark' : 'Light'} mode enabled`);
       });
 
